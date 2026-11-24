@@ -188,8 +188,36 @@ window.EMINENCE_CONFIG = Object.assign({
 
   const header = $("#site-header");
   const footer = $("#site-footer");
+  if (header) {
+    const tel = C.phoneHref ? `<a href="tel:${C.phoneHref}">${C.phone}</a>` : `<span>${C.phone}</span>`;
+    header.insertAdjacentHTML("beforebegin", `
+    <div class="topbar" role="region" aria-label="Contact details">
+      <div class="container topbar__inner">
+        <div class="topbar__contact">
+          <span class="topbar__item"><i data-lucide="phone"></i>${tel}</span>
+          <a class="topbar__item topbar__email" href="mailto:${C.email}"><i data-lucide="mail"></i><span>${C.email}</span></a>
+          <span class="topbar__item topbar__hours"><i data-lucide="clock"></i><span>${C.hours}</span></span>
+        </div>
+        <div class="topbar__right">
+          <a class="topbar__item topbar__link" href="contact.html#branches"><i data-lucide="map-pin"></i><span>Kubwa, Abuja</span></a>
+          <span class="topbar__nifi" title="Non-Interest Financial Institution">
+            <img src="assets/img/nifi-logo.png" alt="NIFI: Non-Interest Financial Institution" width="240" height="155">
+            <span class="topbar__nifi-text">Non-Interest<br>Financial Institution</span>
+          </span>
+        </div>
+      </div>
+    </div>`);
+  }
   if (header) { header.className = "site-header"; header.innerHTML = headerHTML(); }
   if (footer) { footer.className = "site-footer"; footer.innerHTML = footerHTML(); }
+
+  // "Accredited by the CBN" badge at the base of every page's hero
+  const heroSlot = $(".hero .hero__content") || $(".legal-hero .container") || $(".nf .nf__text");
+  if (heroSlot) heroSlot.insertAdjacentHTML("beforeend", `
+    <div class="cbn-badge">
+      <img src="assets/img/cbn-logo.png" alt="Central Bank of Nigeria" width="220" height="183">
+      <span><small>Accredited by the</small>Central Bank of Nigeria</span>
+    </div>`);
 
   // Search overlay + back-to-top + toast
   document.body.insertAdjacentHTML("beforeend", `
@@ -340,6 +368,7 @@ window.EMINENCE_CONFIG = Object.assign({
   }
   toggle?.addEventListener("click", () => {
     if (menu.classList.contains("is-open")) return closeMenu();
+    menu.style.top = `${Math.round(header.getBoundingClientRect().bottom)}px`;
     menu.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Close menu");
@@ -397,7 +426,7 @@ window.EMINENCE_CONFIG = Object.assign({
     ["Personal Banking FAQs", "Account opening, documents, PIN reset", "personal.html#faqs"],
     ["How to Open a Personal Account", "5 steps and the documents you need", "personal.html#how-to-open"],
     ["How to Open a Business Account", "CAC documents, TIN, BVN and the 5 steps", "business.html#how-to-open"],
-    ["Business Banking", "Partners in your business growth", "business.html"],
+    ["Business Banking", "Your business is our business", "business.html"],
     ["Business Current Account", "Everyday business transactions", "business.html#solutions"],
     ["Business Savings Account", "Organise funds and plan ahead", "business.html#solutions"],
     ["Business Financing", "Working capital, assets and expansion", "business.html#solutions"],

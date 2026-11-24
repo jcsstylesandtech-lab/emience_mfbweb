@@ -1,6 +1,6 @@
 /* Eminence Microfinance Bank: service worker for faster repeat visits and offline support.
    Bump VERSION whenever the site's files change (keep it equal to the ?v= tag in the pages). */
-const VERSION = "20261105";
+const VERSION = "20261125";
 const PREFIX = "eminence-";
 const CORE = `${PREFIX}core-${VERSION}`;
 const PAGES = `${PREFIX}pages-${VERSION}`;
@@ -13,7 +13,7 @@ const PRECACHE = [
   `assets/css/styles.css?v=${VERSION}`, `assets/js/main.js?v=${VERSION}`,
   `assets/js/vendor/lenis.min.js?v=${VERSION}`, `assets/js/vendor/lucide.min.js?v=${VERSION}`,
   "assets/img/eminence-logo.png", "assets/img/eminence-icon.webp", "assets/img/eminence-icon-transparent.png",
-  "assets/img/preloader-navy.png", "assets/img/preloader-teal.png",
+  "assets/img/preloader-navy.png", "assets/img/nifi-logo.png", "assets/img/cbn-logo.png", "assets/img/preloader-teal.png",
 ];
 
 self.addEventListener("install", (event) => {

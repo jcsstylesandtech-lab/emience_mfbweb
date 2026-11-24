@@ -1025,3 +1025,57 @@ html.is-loading { overflow: hidden; }
   .nf__inner { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 56px; }
   .nf__art { order: -1; justify-content: flex-start; }
 }
+
+/* ==========================================================================
+   Top bar (above the navigation)
+   ========================================================================== */
+.topbar { background: var(--navy-900); color: #fff; font-size: 13.5px; font-weight: 600; position: relative; z-index: 101; }
+.topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; max-width: 1400px; }
+.topbar__contact, .topbar__right { display: flex; align-items: center; gap: 26px; min-width: 0; }
+.topbar__item { display: inline-flex; align-items: center; gap: 8px; color: #fff; white-space: nowrap; }
+.topbar__item svg { color: var(--teal-400); font-size: 15px; }
+.topbar a { color: #fff; }
+.topbar a:hover { color: var(--teal-400); }
+.topbar__hours { color: #cfdceb; font-weight: 500; }
+.topbar__nifi { display: inline-flex; align-items: center; gap: 10px; padding-left: 22px; border-left: 1px solid rgba(255,255,255,.18); }
+.topbar__nifi img { height: 34px; width: auto; display: block; }
+.topbar__nifi-text { font-size: 10.5px; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; color: #cfdceb; font-weight: 600; }
+.hero-title--line { white-space: nowrap; }
+@media (min-width: 1181px) {
+  .home-top .hero__content { max-width: 760px; }
+  .home-top .hero h1.hero-title--line { font-size: clamp(2.4rem, 3.7vw, 3.5rem); }
+}
+@media (max-width: 1180px) {
+  .topbar__hours, .topbar__link { display: none; }
+}
+@media (max-width: 700px) {
+  .topbar { font-size: 12.5px; }
+  .topbar__inner { min-height: 40px; gap: 10px; }
+  .topbar__contact { gap: 14px; }
+  .topbar__item svg { font-size: 13px; }
+  .topbar__email span { display: none; } /* email shows as an icon on small phones */
+  .topbar__nifi { padding-left: 0; border: 0; }
+  .topbar__nifi img { height: 28px; }
+  .topbar__nifi-text { display: none; }
+  .hero-title--line { white-space: normal; }
+}
+.hero h1.hero-title--line .accent { display: inline; }
+@media (min-width: 861px) { .home-top .hero p { max-width: 640px; } }
+.hero h1.hero-title--split .accent { display: inline; }
+.hero h1.hero-title--split .hl-line { display: block; }
+.hero h1.hero-title--split .hl-accent { color: var(--teal-400); }
+
+/* CBN accreditation badge (base of each hero) */
+.cbn-badge { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 8px 18px 8px 8px; background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.22); }
+.cbn-badge img { height: 52px; width: auto; display: block; border-radius: 8px; }
+.cbn-badge span { color: var(--navy-900); font-weight: 800; font-size: 14.5px; line-height: 1.2; }
+.cbn-badge small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.legal-hero .cbn-badge { margin-top: 26px; }
+@media (max-width: 600px) {
+  .cbn-badge { margin-top: 26px; gap: 10px; padding: 6px 14px 6px 6px; }
+  .cbn-badge img { height: 44px; }
+  .cbn-badge span { font-size: 13px; }
+}
+.cbn-badge { animation: cbn-in .7s cubic-bezier(.2,.7,.2,1) .4s both; }
+@keyframes cbn-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cbn-badge { animation: none; } }
