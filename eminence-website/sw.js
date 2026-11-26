@@ -13,7 +13,7 @@ const PRECACHE = [
   `assets/css/styles.css?v=${VERSION}`, `assets/js/main.js?v=${VERSION}`,
   `assets/js/vendor/lenis.min.js?v=${VERSION}`, `assets/js/vendor/lucide.min.js?v=${VERSION}`,
   "assets/img/eminence-logo.png", "assets/img/eminence-icon.webp", "assets/img/eminence-icon-transparent.png",
-  "assets/img/preloader-navy.png", "assets/img/nifi-logo.png", "assets/img/cbn-logo.png", "assets/img/preloader-teal.png",
+  "assets/img/preloader-navy.png", "assets/img/nifi-logo.png", "assets/img/cbn-logo.png", "assets/img/ndic-logo.png", "assets/img/preloader-teal.png",
 ];
 
 self.addEventListener("install", (event) => {

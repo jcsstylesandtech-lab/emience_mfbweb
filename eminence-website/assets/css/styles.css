@@ -1066,16 +1066,13 @@ html.is-loading { overflow: hidden; }
 .hero h1.hero-title--split .hl-accent { color: var(--teal-400); }
 
 /* CBN accreditation badge (base of each hero) */
-.cbn-badge { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 8px 18px 8px 8px; background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.22); }
-.cbn-badge img { height: 52px; width: auto; display: block; border-radius: 8px; }
-.cbn-badge span { color: var(--navy-900); font-weight: 800; font-size: 14.5px; line-height: 1.2; }
-.cbn-badge small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-.legal-hero .cbn-badge { margin-top: 26px; }
-@media (max-width: 600px) {
-  .cbn-badge { margin-top: 26px; gap: 10px; padding: 6px 14px 6px 6px; }
-  .cbn-badge img { height: 44px; }
-  .cbn-badge span { font-size: 13px; }
-}
-.cbn-badge { animation: cbn-in .7s cubic-bezier(.2,.7,.2,1) .4s both; }
+/* CBN + NDIC badges sit side by side; both logos share the same height (half the previous size) */
+.reg-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.cbn-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; background: #fff; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,.22); }
+.cbn-badge img { height: 26px; width: auto; display: block; border-radius: 4px; }
+.cbn-badge span { color: var(--navy-900); font-weight: 800; font-size: 11px; line-height: 1.15; }
+.cbn-badge small { display: block; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
+.legal-hero .reg-badges { margin-top: 20px; }
+.reg-badges { animation: cbn-in .7s cubic-bezier(.2,.7,.2,1) .4s both; }
 @keyframes cbn-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .cbn-badge { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .reg-badges { animation: none; } }
