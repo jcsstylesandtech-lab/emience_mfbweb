@@ -63,7 +63,7 @@ Every page opens with a loading screen: the Eminence icon draws itself (navy hex
 
 - **`sw.js` (service worker):** saves the pages, styles, scripts and images on the visitor's device, so repeat visits load almost instantly and saved pages still open without a connection. Pages always check the network first, so visitors see updates. If a page isn't saved and there's no connection, `offline.html` is shown. It runs only on HTTPS (or `localhost`).
 - **Server caching:** `.htaccess` (Apache/cPanel hosting) and `_headers` (Netlify/Cloudflare Pages) tell browsers to keep CSS and JS for a year, images for 30 days, and to always re-check HTML and `sw.js`.
-- **When you change the CSS or JS:** change the version tag `?v=20261125` in every page **and** `VERSION` in `sw.js` to the same new value (for example today's date). Otherwise returning visitors keep the old files.
+- **When you change the CSS or JS:** change the version tag `?v=20261126` in every page **and** `VERSION` in `sw.js` to the same new value (for example today's date). Otherwise returning visitors keep the old files.
 
 ## 404 page
 

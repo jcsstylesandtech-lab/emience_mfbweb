@@ -211,17 +211,17 @@ window.EMINENCE_CONFIG = Object.assign({
   if (header) { header.className = "site-header"; header.innerHTML = headerHTML(); }
   if (footer) { footer.className = "site-footer"; footer.innerHTML = footerHTML(); }
 
-  // CBN accreditation + NDIC insurance badges, side by side at the base of every page's hero
+  // CBN licence + NDIC insurance badges, side by side at the base of every page's hero
   const heroSlot = $(".hero .hero__content") || $(".legal-hero .container") || $(".nf .nf__text");
   if (heroSlot) heroSlot.insertAdjacentHTML("beforeend", `
     <div class="reg-badges">
       <div class="cbn-badge">
         <img src="assets/img/cbn-logo.png" alt="Central Bank of Nigeria" width="220" height="183">
-        <span><small>Accredited by the</small>Central Bank of Nigeria</span>
+        <span><small>Licensed by the</small>Central Bank of Nigeria</span>
       </div>
       <div class="cbn-badge cbn-badge--ndic">
         <img src="assets/img/ndic-logo.png" alt="NDIC: Nigeria Deposit Insurance Corporation" width="600" height="253">
-        <span><small>Insured by</small>NDIC</span>
+        <span><small>Insured by the</small>NDIC</span>
       </div>
     </div>`);
 
