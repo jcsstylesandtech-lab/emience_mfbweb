@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261126">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261201">
   <noscript><style>.preloader { display: none; }</style></noscript>
 </head>
 <body data-page="personal">
@@ -39,7 +39,7 @@
           <h1 id="hero-title" class="reveal" style="--d:.08s">Banking <span class="accent">That Works</span></h1>
           <p class="reveal" style="--d:.16s">Enjoy simple, secure, and ethical banking solutions.</p>
           <div class="btn-row reveal" style="--d:.24s">
-            <a class="btn btn--primary" href="#" data-open-account>Open a Personal Account <i data-lucide="arrow-right"></i></a>
+            <a class="btn btn--primary" href="#" data-open-account="individual">Open Individual Account <i data-lucide="arrow-right"></i></a>
             <a class="btn btn--ghost-light" href="#accounts">Explore Our Services</a>
           </div>
           <div class="hero-apps reveal" style="--d:.28s">
@@ -69,18 +69,18 @@
             <div class="card__img"><img decoding="async" src="assets/img/acc-savings.jpg" alt="Woman in a navy hijab reviewing her savings on a laptop at home" loading="lazy"></div>
             <div class="card__body">
               <div class="card__head"><span class="card__icon"><i data-lucide="piggy-bank"></i></span><h3>Savings Account</h3></div>
-              <p><strong>Save for a Brighter Future.</strong> A savings account designed to help you build savings and manage your money conveniently.</p>
-              <ul class="check-list"><li>Flexible saving options</li><li>Convenient access to funds</li><li>Account transaction information</li><li>Available digital banking access</li></ul>
-              <a class="btn btn--primary btn--block btn--sm" href="#" data-open-account>Open a Savings Account <i data-lucide="arrow-right"></i></a>
+              <p><strong>Save for a Brighter Future.</strong> Choose how your savings work: <strong>Qard</strong> (your money is kept safe and repayable in full) or <strong>Mudarabah</strong> (you share in profit at an agreed ratio; returns are not guaranteed).</p>
+              <ul class="check-list"><li>No interest, no maintenance fee</li><li>Convenient access to funds</li><li>Profit-sharing option (Mudarabah)</li><li>Full digital banking access</li></ul>
+              <a class="btn btn--primary btn--block btn--sm" href="#" data-open-account="individual">Open a Savings Account <i data-lucide="arrow-right"></i></a>
             </div>
           </article>
           <article class="card reveal">
             <div class="card__img"><img decoding="async" src="assets/img/acc-current.jpg" alt="Woman in a navy hijab paying with her smartphone at a cafe" loading="lazy"></div>
             <div class="card__body">
               <div class="card__head"><span class="card__icon"><i data-lucide="wallet"></i></span><h3>Current Account</h3></div>
-              <p><strong>For Your Everyday Transactions.</strong> Supports eligible customers with everyday banking and supported payment needs.</p>
-              <ul class="check-list"><li>Everyday account transactions</li><li>Supported payments and transfers</li><li>Account management</li><li>Available digital banking access</li></ul>
-              <a class="btn btn--primary btn--block btn--sm" href="#" data-open-account>Open a Current Account <i data-lucide="arrow-right"></i></a>
+              <p><strong>For Your Everyday Transactions.</strong> A current account structured under <strong>Qard</strong>: your balance is repayable to you on demand, with no interest charged or paid.</p>
+              <ul class="check-list"><li>No account maintenance fee</li><li>Payments, transfers and bills</li><li>Account management</li><li>Full digital banking access</li></ul>
+              <a class="btn btn--primary btn--block btn--sm" href="#" data-open-account="individual">Open a Current Account <i data-lucide="arrow-right"></i></a>
             </div>
           </article>
           <article class="card reveal">
@@ -89,7 +89,7 @@
               <div class="card__head"><span class="card__icon"><i data-lucide="graduation-cap"></i></span><h3>Youth Account</h3></div>
               <p><strong>Build a Strong Financial Future.</strong> A banking option for eligible young customers, where offered, to develop responsible money habits.</p>
               <ul class="check-list"><li>Accessible banking options</li><li>Financial education</li><li>Suitable account access</li><li>Support for future planning</li></ul>
-              <a class="btn btn--primary btn--block btn--sm" href="contact.html?subject=Youth%20Account%20enquiry#message">Learn More <i data-lucide="arrow-right"></i></a>
+              <a class="btn btn--primary btn--block btn--sm" href="contact.html?category=account_opening&amp;subject=Youth%20Account#message">Learn More <i data-lucide="arrow-right"></i></a>
             </div>
           </article>
           <article class="card reveal">
@@ -98,7 +98,7 @@
               <div class="card__head"><span class="card__icon"><i data-lucide="heart-handshake"></i></span><h3>Women's Banking</h3></div>
               <p><strong>Financial Solutions for Your Ambitions.</strong> Services designed to support women's personal, financial, and entrepreneurial goals.</p>
               <ul class="check-list"><li>Suitable personal banking solutions</li><li>Access to relevant financial information</li><li>Business and savings support where available</li></ul>
-              <a class="btn btn--primary btn--block btn--sm" href="contact.html?subject=Women%27s%20Banking%20enquiry#message">Learn More <i data-lucide="arrow-right"></i></a>
+              <a class="btn btn--primary btn--block btn--sm" href="contact.html?category=account_opening&amp;subject=Women%27s%20Banking#message">Learn More <i data-lucide="arrow-right"></i></a>
             </div>
           </article>
         </div>
@@ -110,7 +110,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div><span class="eyebrow">How to Open an Account</span><h2 id="open-p-title" class="h-section">Open Your Personal Account in 5 Simple Steps</h2></div>
-          <p>Opening an account with Eminence Microfinance Bank is quick and straightforward. Follow these steps, and our team will help you if you need it.</p>
+          <p>Register yourself on the Eminence Mobile Banking app, anytime. Our team verifies your details, and the Bank approves your account before it is activated.</p>
         </div>
 
         <ol class="open-steps" data-stagger>
@@ -119,11 +119,11 @@
           <li class="open-step reveal"><span class="open-step__num" aria-hidden="true"></span><span class="open-step__icon"><i data-lucide="file-text"></i></span>
             <h3>Get Your Documents Ready</h3><p>Have your BVN, NIN, a valid ID and a passport photograph ready.</p></li>
           <li class="open-step reveal"><span class="open-step__num" aria-hidden="true"></span><span class="open-step__icon"><i data-lucide="smartphone"></i></span>
-            <h3>Start Your Application</h3><p>Apply on the Eminence Mobile Banking app, or visit our Kubwa office.</p></li>
+            <h3>Register on the App</h3><p>Start on the Eminence Mobile Banking app, or apply on our website.</p></li>
           <li class="open-step reveal"><span class="open-step__num" aria-hidden="true"></span><span class="open-step__icon"><i data-lucide="shield-check"></i></span>
-            <h3>Verify Your Identity</h3><p>We confirm your BVN, NIN and details, as required by Nigerian KYC rules.</p></li>
+            <h3>Bank Verification &amp; Approval</h3><p>We verify your BVN, NIN and documents. An authorised officer then approves your account.</p></li>
           <li class="open-step reveal"><span class="open-step__num" aria-hidden="true"></span><span class="open-step__icon"><i data-lucide="badge-check"></i></span>
-            <h3>Fund &amp; Start Banking</h3><p>Receive your account number, make your first deposit and start transacting.</p></li>
+            <h3>Activate &amp; Start Banking</h3><p>Once approved, receive your account number, fund it and start transacting.</p></li>
         </ol>
 
         <div class="open-grid">
@@ -137,7 +137,7 @@
               <li><span>Active phone number and email address</span></li>
               <li><span>Utility bill<small>If required for your account level (proof of address)</small></span></li>
             </ul>
-            <p class="notice notice--info" style="margin:18px 0 0"><i data-lucide="info"></i><span>Requirements can vary by account type. Our team will confirm exactly what you need.</span></p>
+            <p class="notice notice--info" style="margin:18px 0 0"><i data-lucide="info"></i><span>Requirements can vary by account level. We only ask you to visit the office if original documents or physical verification are needed.</span></p>
           </div>
           <div class="panel ways reveal reveal--right">
             <h3><i data-lucide="navigation"></i>Ways to Apply</h3>
@@ -147,14 +147,38 @@
               <a class="store-badge" href="#" data-store="google" aria-label="Get the Eminence Mobile Banking app on Google Play"><i data-lucide="play"></i><span>Get it on<b>Google Play</b></span></a>
               <a class="store-badge" href="#" data-store="apple" aria-label="Download the Eminence Mobile Banking app on the App Store"><i data-lucide="apple"></i><span>Download on the<b>App Store</b></span></a>
               </div></div></div>
-            <div class="way"><span class="ic-circle"><i data-lucide="map-pin"></i></span><div>
-              <h4>Visit our Kubwa office</h4><p><span data-config="address"></span>, <span data-config="location"></span><br><strong data-config="hours"></strong></p>
-              <a class="link-arrow" href="#" data-directions>Get directions <i data-lucide="arrow-right"></i></a></div></div>
+            <div class="way"><span class="ic-circle"><i data-lucide="monitor"></i></span><div>
+              <h4>On our website</h4><p>No smartphone? Fill in the secure online application and upload your documents.</p>
+              <a class="link-arrow" href="open-account.html#apply-individual">Apply on the website <i data-lucide="arrow-right"></i></a></div></div>
             <div class="way"><span class="ic-circle ic-circle--teal"><i data-lucide="message-circle"></i></span><div>
-              <h4>Ask us to help you</h4><p>Send a request and our team will contact you to guide you through it.</p>
-              <a class="btn btn--primary btn--sm" href="contact.html?subject=Open%20an%20Account#message">Request Account Opening <i data-lucide="arrow-right"></i></a></div></div>
+              <h4>Get help online</h4><p>Stuck on a step? Send an online request and our Account Opening team will guide you.</p>
+              <a class="btn btn--primary btn--sm" href="contact.html?category=account_opening#message">Get Online Help <i data-lucide="arrow-right"></i></a></div></div>
           </div>
         </div>
+      </div>
+    </section>
+
+
+    <!-- ACCOUNT CHARGES -->
+    <section class="section" id="charges" aria-labelledby="charges-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Account Charges</span><h2 id="charges-title" class="h-section">No Account Maintenance Fees</h2></div>
+          <p>As a non-interest bank, we do not charge interest or account maintenance fees on our Qard and Mudarabah accounts. You only pay charges permitted by regulation, or fees for a specific service you choose to use, and we show them before you confirm.</p>
+        </div>
+        <div class="panel reveal" style="padding:0;overflow:hidden">
+          <div class="table-wrap"><table class="charges">
+            <thead><tr><th scope="col">Charge</th><th scope="col">Qard Savings · Mudarabah Savings · Qard Current</th><th scope="col">Who sets it</th></tr></thead>
+            <tbody>
+              <tr><td>Account maintenance fee</td><td><span class="charge-nil"><i data-lucide="badge-check"></i>None</span><small>Not charged on any of these accounts</small></td><td><span class="charge-who charge-who--none">Not applicable</span></td></tr>
+              <tr><td>Interest</td><td><span class="charge-nil"><i data-lucide="badge-check"></i>None</span><small>We never charge or pay interest</small></td><td><span class="charge-who charge-who--none">Not applicable</span></td></tr>
+              <tr><td>Government levies and taxes<small>For example stamp duty or VAT where the law applies them</small></td><td>As required by law</td><td><span class="charge-who charge-who--reg">Law / regulator</span></td></tr>
+              <tr><td>Electronic transfer and payment charges<small>Charged per transaction, only when you make one</small></td><td>Within the limits of the CBN Guide to Charges</td><td><span class="charge-who charge-who--reg">CBN limits</span></td></tr>
+              <tr><td>Fees for optional services you request<small>For example card issuance or replacement, SMS alerts, or extra statements</small></td><td>Shown in the Bank's approved tariff before you confirm</td><td><span class="charge-who charge-who--bank">Bank, within CBN rules</span></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <p class="notice notice--info reveal" style="margin-top:16px"><i data-lucide="info"></i><span>On a Mudarabah savings account you receive a share of actual profit at the ratio agreed when you open the account; returns are not fixed or guaranteed. The full approved tariff will be published here. Questions about a charge? <a href="contact.html?category=account_service#message">Ask us online</a>.</span></p>
       </div>
     </section>
 
@@ -184,7 +208,7 @@
         <aside class="panel reveal reveal--right" style="padding:22px" aria-labelledby="qs-title">
           <h2 id="qs-title" class="panel-title">Quick Services</h2>
           <ul class="qs-list">
-            <li><a href="#" data-open-account><span class="ic"><i data-lucide="user"></i></span>Open an Account<i data-lucide="chevron-right"></i></a></li>
+            <li><a href="#" data-open-account="individual"><span class="ic"><i data-lucide="user"></i></span>Open an Account<i data-lucide="chevron-right"></i></a></li>
             <li><a href="services.html#digital"><span class="ic"><i data-lucide="send"></i></span>Make a Transfer<i data-lucide="chevron-right"></i></a></li>
             <li><a href="services.html#digital"><span class="ic"><i data-lucide="receipt"></i></span>Pay Bills<i data-lucide="chevron-right"></i></a></li>
             <li><a href="services.html#digital"><span class="ic"><i data-lucide="smartphone"></i></span>Buy Airtime &amp; Data<i data-lucide="chevron-right"></i></a></li>
@@ -205,9 +229,9 @@
           <img decoding="async" src="assets/img/per-financing.jpg" alt="Woman in a navy hijab planning a purchase with documents and a laptop" loading="lazy">
           <div>
             <h2>Personal Financing</h2>
-            <p style="font-size:14.5px"><strong>Turn Your Plans into Reality.</strong> Explore available personal financing solutions, subject to eligibility, approval, and the terms of each product.</p>
-            <ul class="check-list" style="font-size:14px"><li>Personal financial needs</li><li>Planned purchases</li><li>Suitable repayment arrangements</li><li>Transparent financing information</li></ul>
-            <a class="btn btn--primary btn--sm" href="contact.html?subject=Personal%20Financing%20enquiry#message">Learn More <i data-lucide="arrow-right"></i></a>
+            <p style="font-size:14.5px"><strong>Turn Your Plans into Reality.</strong> Get a vehicle, equipment or other asset without interest, through Murabaha (we buy it and sell it to you at a disclosed price) or Ijarah (we buy it and lease it to you).</p>
+            <ul class="check-list" style="font-size:14px"><li>No interest, a fixed and known price</li><li>Instalments agreed upfront</li><li>Total cost shown before you sign</li><li>Apply online</li></ul>
+            <a class="btn btn--primary btn--sm" href="financing.html">See Financing Options <i data-lucide="arrow-right"></i></a>
           </div>
         </article>
 
@@ -221,12 +245,12 @@
         <aside class="panel reveal reveal--right" id="faqs" style="padding:22px" aria-labelledby="faq-title">
           <h2 id="faq-title" class="panel-title">Frequently Asked Questions <a href="contact.html#faqs">View all FAQs →</a></h2>
           <div class="faq" data-single>
-            <details><summary>How do I open a personal account?</summary><div class="faq__a"><p>Follow the bank's official account-opening process and provide the identification and verification information required for your account type.</p></div></details>
+            <details><summary>How do I open a personal account?</summary><div class="faq__a"><p>Register on the Eminence Mobile Banking app, or <a href="open-account.html#apply-individual">apply on our website</a>. We verify your details, and your account is activated once the Bank approves it.</p></div></details>
             <details><summary>What documents are required?</summary><div class="faq__a"><p>Requirements depend on the account type and applicable KYC rules. Confirm the current requirements through the bank's official channels.</p></div></details>
-            <details><summary>Can I open an account online?</summary><div class="faq__a"><p>Online account opening may be available for eligible customers if the bank's official digital onboarding platform supports it.</p></div></details>
+            <details><summary>Can I open an account online?</summary><div class="faq__a"><p>Yes. You can start and submit your whole application online. We only ask for an office visit if original documents or physical verification are needed.</p></div></details>
             <details><summary>How do I access Internet Banking?</summary><div class="faq__a"><p>Use the bank's verified Internet Banking link and follow the official authentication process.</p></div></details>
-            <details><summary>Are there account maintenance fees?</summary><div class="faq__a"><p>Applicable fees depend on the account and service. Review the bank's current approved tariff before opening an account or completing a transaction.</p></div></details>
-            <details><summary>How do I reset my PIN or password?</summary><div class="faq__a"><p>Use the official account-recovery process or contact verified customer support.</p></div></details>
+            <details><summary>Are there account maintenance fees?</summary><div class="faq__a"><p>No. Savings and current accounts structured under Qard, and savings accounts structured under Mudarabah, have no account maintenance fee. Only permitted regulatory charges and fees for services you choose apply. See <a href="#charges">Account Charges</a>.</p></div></details>
+            <details><summary>How do I reset my PIN or password?</summary><div class="faq__a"><p>Use the reset option in the app, or <a href="contact.html?category=digital_banking#message">send an online support request</a>. We will never ask for your PIN, password or OTP.</p></div></details>
           </div>
         </aside>
       </div>
@@ -240,7 +264,7 @@
           <p>Open a personal account and explore convenient banking solutions designed around your needs.</p>
         </div>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#" data-open-account>Open an Account <i data-lucide="arrow-right"></i></a>
+          <a class="btn btn--primary" href="#" data-open-account="individual">Open an Account <i data-lucide="arrow-right"></i></a>
           <a class="btn btn--ghost-light" href="contact.html">Contact Us</a>
         </div>
       </div>
@@ -248,8 +272,8 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="assets/js/vendor/lenis.min.js?v=20261126"></script>
-  <script src="assets/js/vendor/lucide.min.js?v=20261126"></script>
-  <script src="assets/js/main.js?v=20261126"></script>
+  <script src="assets/js/vendor/lenis.min.js?v=20261201"></script>
+  <script src="assets/js/vendor/lucide.min.js?v=20261201"></script>
+  <script src="assets/js/main.js?v=20261201"></script>
 </body>
 </html>

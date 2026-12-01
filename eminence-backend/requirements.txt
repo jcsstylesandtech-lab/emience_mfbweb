@@ -1,0 +1,6 @@
+fastapi>=0.110
+python-multipart>=0.0.9
+cryptography>=42
+python-dotenv>=1.0
+a2wsgi>=1.10
+uvicorn>=0.29

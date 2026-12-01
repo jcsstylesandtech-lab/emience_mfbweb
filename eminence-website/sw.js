@@ -1,6 +1,6 @@
 /* Eminence Microfinance Bank: service worker for faster repeat visits and offline support.
    Bump VERSION whenever the site's files change (keep it equal to the ?v= tag in the pages). */
-const VERSION = "20261126";
+const VERSION = "20261201";
 const PREFIX = "eminence-";
 const CORE = `${PREFIX}core-${VERSION}`;
 const PAGES = `${PREFIX}pages-${VERSION}`;
@@ -8,7 +8,7 @@ const IMAGES = `${PREFIX}images`;
 const MAX_IMAGES = 60;
 
 const PRECACHE = [
-  "./", "index.html", "personal.html", "business.html", "about.html", "services.html", "contact.html",
+  "./", "index.html", "personal.html", "business.html", "about.html", "services.html", "contact.html", "open-account.html", "financing.html",
   "privacy.html", "terms.html", "cookies.html", "offline.html", "404.html",
   `assets/css/styles.css?v=${VERSION}`, `assets/js/main.js?v=${VERSION}`,
   `assets/js/vendor/lenis.min.js?v=${VERSION}`, `assets/js/vendor/lucide.min.js?v=${VERSION}`,

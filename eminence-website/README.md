@@ -14,8 +14,10 @@ cd eminence-website && python3 -m http.server 8080
 | `personal.html` | Personal Banking |
 | `business.html` | Business Banking |
 | `about.html` | About Us |
+| `open-account.html` | Digital account opening: Individual path (Eminence Mobile Banking app) and Business path (Eminence Business app), plus secure web applications |
+| `financing.html` | Non-interest financing: Murabaha, Ijarah, Mudarabah, Trade, Working Capital (under review), future products, and the online application |
 | `services.html` | Our Services: Digital Banking, Buy Now Pay Later, Ethical Banking, Business Banking, Cards |
-| `contact.html` | Contact Us (form, branches, support, FAQs) |
+| `contact.html` | Contact Us & Support: online support request, request tracking, FAQs, and branch visits (last resort) |
 | `privacy.html` | Privacy Policy |
 | `terms.html` | Terms and Conditions (marked as a draft for review) |
 | `cookies.html` | Cookies Policy |
@@ -32,9 +34,11 @@ All bank-specific details live in one object at the top of `assets/js/main.js` (
 |---|---|
 | `phone`, `altPhone`, `email`, `supportEmail`, `address`, `hours` | Contact details shown in the footer, contact page and legal pages |
 | `internetBankingUrl` | Verified Internet Banking link. While empty, the button shows a "coming soon" notice. |
-| `accountOpeningUrl` | Official onboarding flow. While empty, "Open an Account" goes to the contact form. |
-| `formEndpoint` | Secure endpoint that receives the contact form as a JSON POST. While empty, the form directs visitors to email. |
-| `appStoreUrl`, `playStoreUrl` | App store badges. While empty, they are disabled. |
+| `apiBase` | Address of the Eminence backend (`eminence-backend`), e.g. `https://api.eminencemfb.com`. **Required in production.** It receives account applications, financing applications and support requests. While empty, forms show an email fallback instead of submitting. |
+| `individualRegistrationUrl`, `businessRegistrationUrl` | Web registration pages for the two apps, if the app provider supplies them. While empty, "Open Individual/Business Account" opens the right app store on phones and the account-opening page on computers. |
+| `financingStatus` | Per-product status on `financing.html`: `available`, `review` (interest only) or `planned`. Mark a product `available` only after Shariah and Bank approval. |
+| `appStoreUrl`, `playStoreUrl` | Store links for the **Eminence Mobile Banking** (individual) app. |
+| `bizAppStoreUrl`, `bizPlayStoreUrl` | Store links for the **Eminence Business** app. |
 | `socials` | Official social media links |
 | `showUnverifiedStats` | Set this to `false` to hide the 175K+/24+/98%/40M+ figures until they are verified |
 
@@ -63,7 +67,7 @@ Every page opens with a loading screen: the Eminence icon draws itself (navy hex
 
 - **`sw.js` (service worker):** saves the pages, styles, scripts and images on the visitor's device, so repeat visits load almost instantly and saved pages still open without a connection. Pages always check the network first, so visitors see updates. If a page isn't saved and there's no connection, `offline.html` is shown. It runs only on HTTPS (or `localhost`).
 - **Server caching:** `.htaccess` (Apache/cPanel hosting) and `_headers` (Netlify/Cloudflare Pages) tell browsers to keep CSS and JS for a year, images for 30 days, and to always re-check HTML and `sw.js`.
-- **When you change the CSS or JS:** change the version tag `?v=20261126` in every page **and** `VERSION` in `sw.js` to the same new value (for example today's date). Otherwise returning visitors keep the old files.
+- **When you change the CSS or JS:** change the version tag `?v=20261201` in every page **and** `VERSION` in `sw.js` to the same new value (for example today's date). Otherwise returning visitors keep the old files.
 
 ## 404 page
 
@@ -82,3 +86,7 @@ Taken from the content document. Confirm each item before launch:
 7. Privacy Policy details: effective dates and the data-protection contact
 8. Legal review of the Terms and Conditions
 9. Testing of the contact form and all links
+
+## December 2026 update
+
+See `../eminence-docs/implementation-report.md` for what changed, how it was tested, and what still needs the Bank's information or approval. The working-capital review for the Shariah committee is in `../eminence-docs/working-capital-shariah-review.md`.

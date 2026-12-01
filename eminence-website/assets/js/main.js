@@ -20,8 +20,19 @@ window.EMINENCE_CONFIG = Object.assign({
   location: "Abuja, Nigeria",
   hours: "Mon – Fri: 9:00 AM – 5:00 PM",
   internetBankingUrl: "",            // verified secure Internet Banking platform
-  accountOpeningUrl: "",             // official onboarding flow
-  formEndpoint: "",                  // approved secure endpoint for the contact form (POST, JSON)
+  // Backend that receives applications and support requests (the eminence-backend app), e.g.
+  // "https://api.eminencemfb.com". While empty, forms show the email fallback instead of submitting.
+  apiBase: "",
+  // Web registration pages of the two official apps, if the app provider supplies them.
+  // While empty, "Open Individual/Business Account" sends phones to the right app store.
+  individualRegistrationUrl: "",
+  businessRegistrationUrl: "",
+  // Financing products shown on financing.html: "available", "review" (under Shariah/regulatory
+  // review, interest only) or "planned" (not yet offered). Only mark "available" once approved.
+  financingStatus: {
+    murabaha: "available", ijarah: "available", mudarabah: "available", trade: "available",
+    working_capital: "review", musharakah: "planned", diminishing_musharakah: "planned", istisna: "planned",
+  },
   mapQuery: "Accolade Plaza, Gado Nasko Road, Kubwa, Abuja, Nigeria", // used for the map and "Get Directions"
   appStoreUrl: "https://apps.apple.com/app/eminence-mobile-banking/id6767839310",
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.eminence_mobile",
@@ -66,7 +77,9 @@ window.EMINENCE_CONFIG = Object.assign({
     window.addEventListener("pageshow", (e) => { if (e.persisted) finish(); });
   })();
 
-  const openAccountHref = C.accountOpeningUrl || "contact.html?subject=Open%20an%20Account#message";
+  // Account opening is digital-first: every "Open an Account" button leads to the two
+  // registration paths (Individual app / Business app), never to an enquiry form.
+  const openAccountHref = "open-account.html";
 
   /* ------------------------------------------------------------------------
      HEADER
@@ -79,23 +92,36 @@ window.EMINENCE_CONFIG = Object.assign({
       ["graduation-cap", "Youth Accounts", "personal.html#accounts"],
       ["heart-handshake", "Women's Banking", "personal.html#accounts"],
       ["smartphone", "Digital Banking", "personal.html#digital"],
-      ["hand-coins", "Personal Financing", "personal.html#financing"],
-      ["list-checks", "How to Open an Account", "personal.html#how-to-open"],
+      ["receipt", "Account Charges", "personal.html#charges"],
+      ["user-plus", "Open an Individual Account", "open-account.html#individual"],
     ]},
     { id: "business", label: "Business", href: "business.html", children: [
       ["briefcase-business", "Business Current Account", "business.html#solutions"],
       ["database", "Business Savings Account", "business.html#solutions"],
-      ["chart-column-increasing", "Business Financing", "business.html#solutions"],
       ["calculator", "Merchant & POS Services", "business.html#solutions"],
       ["monitor-smartphone", "Digital Tools for Business", "business.html#digital"],
-      ["list-checks", "How to Open a Business Account", "business.html#how-to-open"],
+      ["receipt", "Account Charges", "business.html#charges"],
+      ["user-plus", "Open a Business Account", "open-account.html#business"],
+    ]},
+    { id: "financing", label: "Financing", href: "financing.html", children: [
+      ["shopping-cart", "Murabaha (asset purchase)", "financing.html#murabaha"],
+      ["key-round", "Ijarah (lease)", "financing.html#ijarah"],
+      ["handshake", "Mudarabah (partnership)", "financing.html#mudarabah"],
+      ["truck", "Trade Financing", "financing.html#trade"],
+      ["wallet", "Working Capital", "financing.html#working-capital"],
+      ["send", "Apply Online", "financing.html#apply"],
     ]},
     { id: "about", label: "About Us", href: "about.html", children: [
       ["target", "Purpose, Vision & Mission", "about.html#pvm-title"],
       ["handshake", "Our Values", "about.html#values-title"],
     ]},
     { id: "services", label: "Our Services", href: "services.html" },
-    { id: "contact", label: "Contact Us", href: "contact.html" },
+    { id: "contact", label: "Contact Us", href: "contact.html", children: [
+      ["message-circle", "Online Support Request", "contact.html#message"],
+      ["search-check", "Track a Request", "contact.html#track"],
+      ["circle-help", "FAQs", "contact.html#faqs"],
+      ["map-pin", "Branch Visits", "contact.html#branches"],
+    ]},
   ];
 
   const page = document.body.dataset.page || "";
@@ -162,14 +188,17 @@ window.EMINENCE_CONFIG = Object.assign({
         <li><a href="services.html">Our Services</a></li>
         <li><a href="contact.html">Contact Us</a></li></ul></div>
       <div class="footer-col"><h3>Our Services</h3><ul>
+        <li><a href="open-account.html">Open an Account</a></li>
+        <li><a href="financing.html">Non-Interest Financing</a></li>
         <li><a href="services.html#digital">Digital Banking</a></li>
         <li><a href="services.html#bnpl">Buy Now, Pay Later <small>(if approved)</small></a></li>
         <li><a href="services.html#ethical">Ethical Banking</a></li>
         <li><a href="services.html#business">Business Banking</a></li><li><a href="services.html#cards">Debit &amp; Virtual Card Services</a></li></ul></div>
       <div class="footer-col"><h3>Support</h3><ul>
-        <li><a href="contact.html#faqs">FAQs</a></li><li><a href="contact.html#support">Complaints</a></li>
-        <li><a href="contact.html#branches">Branch Locator</a></li><li><a href="contact.html#support">Help &amp; Support</a></li>
-        <li><a href="contact.html#support">Report a Lost or Stolen Card</a></li></ul></div>
+        <li><a href="contact.html#message">Online Support Request</a></li><li><a href="contact.html#track">Track a Request</a></li>
+        <li><a href="contact.html#faqs">FAQs</a></li><li><a href="contact.html?category=complaint#message">Complaints</a></li>
+        <li><a href="contact.html?category=cards#message">Report a Lost or Stolen Card</a></li>
+        <li><a href="contact.html#branches">Branch Visits</a></li></ul></div>
       <div class="footer-col"><h3>Legal</h3><ul>
         <li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms and Conditions</a></li>
         <li><a href="cookies.html">Cookies Policy</a></li>
@@ -296,7 +325,11 @@ window.EMINENCE_CONFIG = Object.assign({
     });
   }
   initMaps();
-  $$("[data-open-account]").forEach((a) => a.setAttribute("href", openAccountHref));
+  // data-open-account="individual" | "business" | "" (chooser)
+  $$("[data-open-account]").forEach((a) => {
+    const v = a.dataset.openAccount;
+    a.setAttribute("href", openAccountHref + (v === "individual" || v === "business" ? "#" + v : ""));
+  });
 
   /* ------------------------------------------------------------------------
      ICONS
@@ -428,24 +461,35 @@ window.EMINENCE_CONFIG = Object.assign({
     ["Youth Account", "Build a strong financial future", "personal.html#accounts"],
     ["Women's Banking", "Financial solutions for your ambitions", "personal.html#accounts"],
     ["Digital Banking", "Bank anytime, anywhere", "services.html#digital"],
-    ["Personal Financing", "Turn your plans into reality", "personal.html#financing"],
+    ["Personal Financing", "Murabaha and Ijarah for personal assets", "financing.html"],
     ["Personal Banking FAQs", "Account opening, documents, PIN reset", "personal.html#faqs"],
-    ["How to Open a Personal Account", "5 steps and the documents you need", "personal.html#how-to-open"],
-    ["How to Open a Business Account", "CAC documents, TIN, BVN and the 5 steps", "business.html#how-to-open"],
+    ["Open an Individual Account", "Register on the Eminence Mobile Banking app", "open-account.html#individual"],
+    ["Open a Business Account", "Register on the Eminence Business app: CAC, TIN, BVN", "open-account.html#business"],
+    ["Apply for an Account Online", "Individual or business application on the website", "open-account.html#apply"],
+    ["Account Charges", "No account maintenance fees on Qard and Mudarabah accounts", "personal.html#charges"],
+    ["Non-Interest Financing", "Murabaha, Ijarah, Mudarabah and trade financing", "financing.html"],
+    ["Murabaha", "Asset financing by cost-plus-profit sale", "financing.html#murabaha"],
+    ["Ijarah", "Asset financing by lease", "financing.html#ijarah"],
+    ["Mudarabah", "Profit-sharing business partnership", "financing.html#mudarabah"],
+    ["Trade Financing", "Stock, supply and distribution deals", "financing.html#trade"],
+    ["Working Capital", "Under Shariah review: register interest", "financing.html#working-capital"],
+    ["Apply for Financing", "Online financing application", "financing.html#apply"],
+    ["Online Support Request", "Send a request to the right team", "contact.html#message"],
+    ["Track a Request", "Check an application or request with your reference", "contact.html#track"],
     ["Business Banking", "Your business is our business", "business.html"],
     ["Business Current Account", "Everyday business transactions", "business.html#solutions"],
     ["Business Savings Account", "Organise funds and plan ahead", "business.html#solutions"],
-    ["Business Financing", "Working capital, assets and expansion", "business.html#solutions"],
+    ["Business Financing", "Murabaha, Ijarah, Mudarabah and trade financing", "financing.html"],
     ["Merchant & POS Services", "Accept customer payments", "business.html#solutions"],
     ["Bulk Payments & Payroll", "Digital tools for a smarter business", "business.html#digital"],
     ["Ethical Banking", "Responsible finance, clearer choices", "services.html#ethical"],
     ["Debit & Virtual Cards", "Convenient payments, greater flexibility", "services.html#cards"],
     ["Buy Now, Pay Later", "Proposed service — subject to approval", "services.html#bnpl"],
     ["About Eminence", "Vision, mission and values", "about.html"],
-    ["Contact Us", "Call, email or send us a message", "contact.html"],
-    ["Report a Lost or Stolen Card", "Emergency card support", "contact.html#support"],
-    ["Complaints and Feedback", "How to submit a complaint", "contact.html#support"],
-    ["Branch Locator", "Find a branch or agent", "contact.html#branches"],
+    ["Support", "Online requests, email and phone support", "contact.html"],
+    ["Report a Lost or Stolen Card", "Emergency card support", "contact.html?category=cards#message"],
+    ["Complaints and Feedback", "Submit a complaint online", "contact.html?category=complaint#message"],
+    ["Branch Visits", "When an in-person visit is needed", "contact.html#branches"],
     ["Privacy Policy", "How we protect your information", "privacy.html"],
     ["Cookies Policy", "How we use cookies and how to manage them", "cookies.html"],
     ["Terms and Conditions", "Account terms and conditions", "terms.html"],
@@ -473,54 +517,218 @@ window.EMINENCE_CONFIG = Object.assign({
   });
 
   /* ------------------------------------------------------------------------
-     CONTACT FORM
+     DIGITAL APPLICATIONS + SUPPORT: forms that submit to the Eminence backend
+     <form class="api-form" data-api="account|financing|support"> posts multipart data to
+     C.apiBase. Each submission is stored and routed to the right team, and the customer
+     gets a reference number they can track with <form data-api="track">.
      ------------------------------------------------------------------------ */
-  const form = $("#contact-form");
-  if (form) {
-    const subj = new URLSearchParams(location.search).get("subject");
-    if (subj) { const s = form.elements.subject; if (![...s.options].some((o) => o.value === subj)) s.add(new Option(subj, subj)); s.value = subj; }
-    const rules = {
-      name: (v) => v.trim().length >= 2 || "Please enter your full name.",
-      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Please enter a valid email address.",
-      phone: (v) => !v.trim() || /^\+?[\d\s()-]{7,20}$/.test(v.trim()) || "Please enter a valid phone number.",
-      subject: (v) => !!v || "Please choose a subject.",
-      message: (v) => v.trim().length >= 10 || "Please enter a message of at least 10 characters.",
-      consent: (v, el) => el.checked || "Please confirm you have read the privacy notice.",
-    };
-    const check = (el) => {
-      const rule = rules[el.name]; if (!rule) return true;
-      const res = rule(el.value, el);
-      const field = el.closest(".field");
-      field.classList.toggle("has-error", res !== true);
-      el.setAttribute("aria-invalid", res !== true ? "true" : "false");
-      const e = field.querySelector(".err"); if (e) e.textContent = res === true ? "" : res;
-      return res === true;
-    };
-    Object.keys(rules).forEach((k) => { const el = form.elements[k]; el.addEventListener("blur", () => check(el)); el.addEventListener("input", () => el.getAttribute("aria-invalid") === "true" && check(el)); });
+  const API_PATHS = { account: "/api/applications/account", financing: "/api/applications/financing", support: "/api/support" };
+  const MAX_FILE_BYTES = 5 * 1024 * 1024;
+  const apiBase = (C.apiBase || "").replace(/\/+$/, "");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function fieldError(el, msg) {
+    const field = el.closest(".field");
+    if (!field) return;
+    field.classList.toggle("has-error", !!msg);
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    const e = field.querySelector(".err"); if (e) e.textContent = msg || "";
+  }
+  function labelOf(el) {
+    const l = el.id && document.querySelector(`label[for="${el.id}"]`);
+    return l ? l.textContent.replace("*", "").trim() : "This field";
+  }
+  function checkField(el) {
+    if (el.closest("[hidden]") || el.type === "hidden" || el.closest(".hp")) return true;
+    let msg = "";
+    if (el.type === "file") {
+      const files = Array.from(el.files || []);
+      const max = Number(el.dataset.maxFiles || 1);
+      if (el.required && !files.length) msg = `${labelOf(el)} is required.`;
+      else if (files.length > max) msg = `Please choose no more than ${max} files.`;
+      else if (files.some((f) => f.size > MAX_FILE_BYTES)) msg = "Each file must be under 5 MB.";
+      else if (files.some((f) => !/\.(pdf|jpe?g|png)$/i.test(f.name))) msg = "Please upload PDF, JPG or PNG files.";
+    } else if (el.type === "checkbox") {
+      if (el.required && !el.checked) msg = el.dataset.msg || "Please tick this box to continue.";
+    } else if (!el.validity.valid) {
+      if (el.validity.valueMissing) msg = `${labelOf(el)} is required.`;
+      else if (el.validity.typeMismatch && el.type === "email") msg = "Please enter a valid email address.";
+      else msg = el.dataset.msg || `Please check ${labelOf(el).toLowerCase()}.`;
+    }
+    fieldError(el, msg);
+    return !msg;
+  }
+  function trackLink(ref, email) {
+    return `contact.html?ref=${encodeURIComponent(ref)}${email ? "&email=" + encodeURIComponent(email) : ""}#track`;
+  }
+
+  $$("form.api-form").forEach((form) => {
+    const kind = form.dataset.api;
+    const controls = () => $$("input, select, textarea", form).filter((el) => el.name);
+    controls().forEach((el) => {
+      el.addEventListener("blur", () => { if (el.type !== "file") checkField(el); });
+      el.addEventListener("change", () => checkField(el));
+      el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") checkField(el); });
+    });
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const status = $(".form-status", form);
-      const fields = Object.keys(rules).map((k) => form.elements[k]);
-      const bad = fields.filter((el) => !check(el));
-      if (bad.length) { bad[0].focus(); status.innerHTML = ""; return; }
-      if (form.elements.website.value) return; // honeypot
-      const btn = form.querySelector('button[type="submit"]');
-      const payload = Object.fromEntries(new FormData(form)); delete payload.website;
-      if (!C.formEndpoint) {
-        status.innerHTML = `<div class="notice notice--info"><i data-lucide="info"></i><span>Our secure online form is being connected. In the meantime, please email us at <a href="mailto:${C.email}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.message)}">${C.email}</a>. Please do not include your PIN, password or full card details in any message.</span></div>`;
+      const bad = controls().filter((el) => !checkField(el));
+      if (bad.length) { bad[0].focus(); status.innerHTML = `<div class="notice"><i data-lucide="triangle-alert"></i><span>Please correct the highlighted fields.</span></div>`; icons(); return; }
+      const data = new FormData(form);
+      $$("[data-show-if]", form).forEach((wrap) => { if (wrap.hidden) $$("[name]", wrap).forEach((el) => data.delete(el.name)); });
+      if (!apiBase) {
+        const subject = kind === "account" ? "Account application" : kind === "financing" ? "Financing application" : (data.get("subject") || "Support request");
+        status.innerHTML = `<div class="notice notice--info"><i data-lucide="info"></i><span>Online submission is being connected. In the meantime, email <a href="mailto:${esc(C.email)}?subject=${encodeURIComponent(subject)}">${esc(C.email)}</a>${kind === "account" ? ", or register on the official app above" : ""}. Never send your PIN, password or OTP.</span></div>`;
         icons(); return;
       }
-      btn.disabled = true; btn.textContent = "Sending…";
+      const btn = form.querySelector('button[type="submit"]');
+      const btnHTML = btn.innerHTML;
+      btn.disabled = true; btn.textContent = "Sending securely…";
       try {
-        const r = await fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-        if (!r.ok) throw new Error(r.status);
+        const r = await fetch(apiBase + API_PATHS[kind], { method: "POST", body: data });
+        const j = await r.json().catch(() => ({}));
+        if (r.status === 422 && j.fields) {
+          let first = null;
+          Object.entries(j.fields).forEach(([name, msg]) => {
+            const el = form.elements[name] instanceof RadioNodeList ? form.elements[name][0] : form.elements[name];
+            if (el) { fieldError(el, msg); first = first || el; }
+          });
+          if (first) first.focus();
+          status.innerHTML = `<div class="notice"><i data-lucide="triangle-alert"></i><span>${esc(j.error || "Please correct the highlighted fields.")}</span></div>`;
+          return;
+        }
+        if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+        const email = String(data.get("email") || "");
         form.reset();
-        status.innerHTML = `<div class="notice notice--info"><i data-lucide="circle-check"></i><span>Thank you — your message has been sent. Our team will get back to you through your preferred contact details.</span></div>`;
-      } catch (_) {
-        status.innerHTML = `<div class="notice"><i data-lucide="triangle-alert"></i><span>We couldn't send your message right now. Please try again or email <a href="mailto:${C.email}">${C.email}</a>.</span></div>`;
-      } finally { btn.disabled = false; btn.innerHTML = 'Send Message <i data-lucide="send"></i>'; icons(); }
+        $$("[data-show-if]", form).forEach((w) => (w.hidden = true));
+        status.innerHTML = `<div class="submit-ok" tabindex="-1"><i data-lucide="circle-check"></i><div>
+          <h3>Received. Your reference is <span class="ref">${esc(j.reference)}</span></h3>
+          <p>${esc(j.message)}</p>
+          <p>Keep this reference. You can <a href="${trackLink(j.reference, email)}">track progress online</a> with it and your email address.</p></div></div>`;
+        icons(); $(".submit-ok", status).focus();
+      } catch (err) {
+        status.innerHTML = `<div class="notice"><i data-lucide="triangle-alert"></i><span>${esc(err && err.message && isNaN(err.message) ? err.message : "We couldn't send this right now.")} Please try again, or email <a href="mailto:${esc(C.email)}">${esc(C.email)}</a>.</span></div>`;
+      } finally { btn.disabled = false; btn.innerHTML = btnHTML; icons(); }
     });
+  });
+
+  // Track a request
+  $$("form[data-api=track]").forEach((form) => {
+    const out = $(".track-result", form.parentElement) || $(".form-status", form);
+    const q = new URLSearchParams(location.search);
+    if (q.get("ref")) form.elements.ref.value = q.get("ref");
+    if (q.get("email")) form.elements.email.value = q.get("email");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const ok = ["ref", "email"].map((n) => checkField(form.elements[n])).every(Boolean);
+      if (!ok) return;
+      if (!apiBase) { out.innerHTML = `<div class="notice notice--info"><i data-lucide="info"></i><span>Online tracking is being connected. Email <a href="mailto:${esc(C.email)}">${esc(C.email)}</a> with your reference for an update.</span></div>`; icons(); return; }
+      out.innerHTML = `<p class="track-loading">Checking…</p>`;
+      try {
+        const r = await fetch(`${apiBase}/api/track?${new URLSearchParams({ ref: form.elements.ref.value.trim(), email: form.elements.email.value.trim() })}`);
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || "We couldn't find that reference.");
+        const when = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        out.innerHTML = `<div class="track-card"><div class="track-card__head"><div><small>${esc(j.type)}</small><strong>${esc(j.reference)}</strong></div>
+          <span class="track-pill track-pill--${esc(j.status)}">${esc(j.status_label)}</span></div>
+          <p class="track-card__meta">Submitted ${esc(when(j.submitted_at))} · Last updated ${esc(when(j.updated_at))}</p>
+          <ol class="track-timeline">${j.messages.map((m) => `<li><time>${esc(when(m.at))}</time><p>${esc(m.message)}</p></li>`).join("")}</ol></div>`;
+      } catch (err) {
+        out.innerHTML = `<div class="notice"><i data-lucide="triangle-alert"></i><span>${esc(err.message)}</span></div>`;
+      }
+      icons();
+    });
+    if (q.get("ref") && q.get("email") && apiBase) form.requestSubmit();
+  });
+
+  // Show/hide fields that only apply to some answers: data-show-if="name=value"
+  $$("[data-show-if]").forEach((wrap) => {
+    const [name, value] = wrap.dataset.showIf.split("=");
+    const form = wrap.closest("form");
+    const src = form && form.elements[name];
+    if (!src) return;
+    const inputs = $$("[name]", wrap);
+    const sync = () => {
+      const on = src.value === value;
+      wrap.hidden = !on;
+      inputs.forEach((el) => { if (el.dataset.req === undefined) el.dataset.req = el.required || el.closest(".field").querySelector(".req") ? "1" : "0"; el.required = on && el.dataset.req === "1"; });
+    };
+    src.addEventListener("change", sync);
+    sync();
+  });
+
+  // Tabs ([data-tabs]); a #panel-id or data-tab-link="panel-id" selects a tab
+  function selectTab(id, focus) {
+    const tab = document.querySelector(`[role="tab"][aria-controls="${id}"]`);
+    if (!tab) return false;
+    const list = tab.closest('[role="tablist"]');
+    $$('[role="tab"]', list).forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(t.getAttribute("aria-controls")); if (p) p.hidden = !on;
+    });
+    if (focus) tab.focus();
+    return true;
   }
+  $$('[data-tabs] [role="tab"]').forEach((t) => {
+    t.addEventListener("click", () => selectTab(t.getAttribute("aria-controls")));
+    t.addEventListener("keydown", (e) => {
+      if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      const tabs = $$('[role="tab"]', t.closest('[role="tablist"]'));
+      const i = (tabs.indexOf(t) + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      selectTab(tabs[i].getAttribute("aria-controls"), true);
+    });
+  });
+  $$("[data-tab-link]").forEach((a) => a.addEventListener("click", () => selectTab(a.dataset.tabLink)));
+  if (location.hash) selectTab(location.hash.slice(1));
+
+  // Prefill a support category (?category=...) and keep old ?subject= links working
+  const supportForm = $("#support-form");
+  if (supportForm) {
+    const q = new URLSearchParams(location.search);
+    const legacy = { "Open an Account": "account_opening", "Complaint or feedback": "complaint", "Internet / Mobile Banking support": "digital_banking", "Card Services enquiry": "cards" };
+    const cat = q.get("category") || legacy[q.get("subject")] || (q.get("subject") ? "general" : "");
+    if (cat && [...supportForm.elements.category.options].some((o) => o.value === cat)) supportForm.elements.category.value = cat;
+    if (q.get("subject") && supportForm.elements.subject) supportForm.elements.subject.value = q.get("subject");
+  }
+
+  // Financing: "Apply" buttons preselect the product; status badges come from the config
+  $$("[data-apply]").forEach((a) => a.addEventListener("click", () => {
+    const sel = $("#financing-form select[name=product]");
+    if (sel) { sel.value = a.dataset.apply; checkField(sel); }
+  }));
+  const STATUS_TEXT = {
+    available: ["Available", "Subject to eligibility, approval and the Bank's Shariah-approved terms"],
+    review: ["Under Shariah & regulatory review", "Not yet offered. You can register your interest."],
+    planned: ["Planned", "Not yet offered"],
+  };
+  $$("[data-product-status]").forEach((el) => {
+    const st = (C.financingStatus || {})[el.dataset.productStatus] || "planned";
+    const [label, note] = STATUS_TEXT[st] || STATUS_TEXT.planned;
+    el.innerHTML = `<span class="prod-badge prod-badge--${st}">${label}</span> <small>${note}</small>`;
+    if (st !== "available") {
+      $$(`[data-apply="${el.dataset.productStatus}"]`).forEach((b) => { b.firstChild.textContent = "Register Your Interest "; });
+    }
+  });
+
+  // "Open Individual / Business Account": web registration page if supplied, else the right
+  // app store on phones; on computers, stay on the page (store badges + web application).
+  $$("[data-app-open]").forEach((a) => a.addEventListener("click", (e) => {
+    const biz = a.dataset.appOpen === "business";
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const android = /Android/i.test(ua);
+    const url = (biz ? C.businessRegistrationUrl : C.individualRegistrationUrl)
+      || (ios ? (biz ? C.bizAppStoreUrl : C.appStoreUrl) : android ? (biz ? C.bizPlayStoreUrl : C.playStoreUrl) : "");
+    if (url) { e.preventDefault(); window.open(url, "_blank", "noopener"); return; }
+    const target = document.getElementById(biz ? "business" : "individual");
+    if (!target) return; // other pages follow the link to open-account.html#individual / #business
+    e.preventDefault();
+    scrollToTarget(target);
+    target.classList.add("is-flash"); setTimeout(() => target.classList.remove("is-flash"), 1600);
+  }));
 
   /* ------------------------------------------------------------------------
      LEGAL TOC scroll-spy
