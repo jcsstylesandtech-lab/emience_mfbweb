@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261201">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261201b">
   <noscript><style>.preloader { display: none; }</style></noscript>
 </head>
 <body data-page="financing">
@@ -340,7 +340,7 @@
               <div class="field"><label for="fa-tenor">Preferred term (months)</label><input id="fa-tenor" name="tenor_months" inputmode="numeric" pattern="\d{1,3}" maxlength="3" data-msg="Enter a number of months."><p class="err" role="alert"></p></div>
               <div class="field full"><label for="fa-purpose">What is the financing for? <span class="req">*</span></label><textarea id="fa-purpose" name="purpose" required maxlength="2000" placeholder="Describe the asset, venture or trade, and how it will be repaid or generate income."></textarea><p class="err" role="alert"></p></div>
               <div class="field full"><label for="fa-details">Asset, supplier or trade details</label><textarea id="fa-details" name="asset_or_trade_details" maxlength="2000" style="min-height:90px" placeholder="e.g. supplier name, quotation number, buyer or purchase order details"></textarea><p class="err" role="alert"></p></div>
-              <div class="field field--file full"><label for="fa-docs">Supporting documents</label><input id="fa-docs" name="documents" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple data-max-files="5"><small>Up to 5 files (quotation, invoices, statements, business plan). PDF, JPG or PNG, max 5 MB each. You can send more later.</small><p class="err" role="alert"></p></div>
+              <div class="field field--file full"><label for="fa-docs">Supporting documents</label><input id="fa-docs" name="documents[]" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple data-max-files="5"><small>Up to 5 files (quotation, invoices, statements, business plan). PDF, JPG or PNG, max 5 MB each. You can send more later.</small><p class="err" role="alert"></p></div>
             </div>
             <div class="hp" aria-hidden="true"><label for="fa-website">Website</label><input id="fa-website" name="website" tabindex="-1" autocomplete="off"></div>
             <div class="field" style="margin-top:16px"><label class="consent"><input type="checkbox" name="consent" required data-msg="Please confirm you have read the privacy notice."><span>I have read the <a href="privacy.html">Privacy Policy</a> and the <a href="terms.html#financing">financing terms</a>. I understand this is an application, not an offer, and that financing is subject to eligibility checks, a credit bureau search, and the Bank's approval.</span></label><p class="err" role="alert"></p></div>
@@ -358,7 +358,6 @@
               <li><b>We explain the structure</b>, total cost and your obligations in writing.</li>
               <li><b>The Bank decides.</b> Approval is final only when the contract is signed.</li>
             </ol>
-            <a class="link-arrow" href="contact.html#track" style="margin-top:8px">Track an application <i data-lucide="arrow-right"></i></a>
           </div>
           <p class="notice reveal" style="margin-top:16px"><i data-lucide="info"></i><span>Products, profit rates, rentals and charges are subject to the Bank's approved product terms and Shariah approval. Nothing on this page is an offer of financing.</span></p>
         </aside>
@@ -381,8 +380,8 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="assets/js/vendor/lenis.min.js?v=20261201"></script>
-  <script src="assets/js/vendor/lucide.min.js?v=20261201"></script>
-  <script src="assets/js/main.js?v=20261201"></script>
+  <script src="assets/js/vendor/lenis.min.js?v=20261201b"></script>
+  <script src="assets/js/vendor/lucide.min.js?v=20261201b"></script>
+  <script src="assets/js/main.js?v=20261201b"></script>
 </body>
 </html>
