@@ -34,7 +34,7 @@ All bank-specific details live in one object at the top of `assets/js/main.js` (
 |---|---|
 | `phone`, `altPhone`, `email`, `supportEmail`, `address`, `hours` | Contact details shown in the footer, contact page and legal pages |
 | `internetBankingUrl` | Verified Internet Banking link. While empty, the button shows a "coming soon" notice. |
-| `apiBase` | Address of the Eminence backend (`eminence-backend`), e.g. `https://api.eminencemfb.com`. **Required in production.** It receives account applications, financing applications and support requests. While empty, forms show an email fallback instead of submitting. |
+| `formEndpoint` | The script that emails the forms: `api/submit.php` (leave as is). Where PHP isn't available, forms show an "email us" notice instead. See *Form email* below. |
 | `individualRegistrationUrl`, `businessRegistrationUrl` | Web registration pages for the two apps, if the app provider supplies them. While empty, "Open Individual/Business Account" opens the right app store on phones and the account-opening page on computers. |
 | `financingStatus` | Per-product status on `financing.html`: `available`, `review` (interest only) or `planned`. Mark a product `available` only after Shariah and Bank approval. |
 | `appStoreUrl`, `playStoreUrl` | Store links for the **Eminence Mobile Banking** (individual) app. |
@@ -85,8 +85,47 @@ Taken from the content document. Confirm each item before launch:
 6. Evidence for the statistics
 7. Privacy Policy details: effective dates and the data-protection contact
 8. Legal review of the Terms and Conditions
-9. Testing of the contact form and all links
+9. Testing of every form on cPanel (see the go-live test below) and all links
+
+## Form email (cPanel)
+
+The account, financing and support forms are emailed to Bank inboxes by `api/submit.php`. Nothing is stored on the website and nothing connects to the core banking application.
+
+| Form | Inbox (settings key) |
+|---|---|
+| Individual account application | personal-account@eminencemfb.com (`personal_account`) |
+| Business account application | business-account@eminencemfb.com (`business_account`) |
+| Financing application, and financing enquiries | finance@eminencemfb.com (`financing`) |
+| Other support requests | info@eminencemfb.com (`default`), or `complaints`, `cards`, `digital_banking`, `customer_support`, `account_opening` if set |
+
+### Setup
+
+1. **Mailboxes:** in cPanel > Email Accounts, create the three inboxes above (if they don't exist) and one mailbox for the website to send from, e.g. `website@eminencemfb.com`.
+2. **Mail server details:** in Email Accounts, choose *Connect Devices* for the sending mailbox and note the outgoing server, port (465 = SSL) and username.
+3. **Settings file:** in File Manager, copy `public_html/api/config.sample.php` to your **home folder** (one level above `public_html`) and rename it `eminence-mail-config.php`. Edit it: fill in `from_email`, the `smtp` host, port, username and password, and check the inboxes. Remove every `CHANGE-ME`: while any remains, the forms show the "email us" notice. Never upload this file to GitHub.
+   *If you can't save files outside `public_html`, save it as `public_html/api/config.php` instead; `api/.htaccess` blocks it from the web.*
+4. **Upload limits:** `api/.user.ini` sets them (6 MB per file, 48 MB per submission). If uploads over 2 MB fail, set `upload_max_filesize = 6M`, `post_max_size = 48M` and `max_file_uploads = 10` in cPanel > MultiPHP INI Editor. PHP 7.4 or newer is required (cPanel > MultiPHP Manager).
+5. **Hidden files:** when uploading, make sure `api/.htaccess` and `api/.user.ini` are there (File Manager > Settings > Show Hidden Files).
+
+### Go-live test
+
+Use your own email address as the customer, and small real PDF/JPG files. Tick each item:
+
+| # | Test | Expected result |
+|---|---|---|
+| 1 | Open Account > Individual form, with ID (PDF) and passport photo (JPG) | Success message with a reference starting `EMF-ACC-I-`. **personal-account@** gets the details with 2 attachments; you get a confirmation with the same reference and no BVN/NIN. |
+| 2 | Open Account > Business form, with the 5 required documents | Reference `EMF-ACC-B-`. **business-account@** gets the email with 5 attachments; you get a confirmation. |
+| 3 | Financing > Apply (any product), with 2 documents | Reference `EMF-FIN-`. **finance@** gets the email with the product in the subject and 2 attachments; you get a confirmation. |
+| 4 | Contact > request type "Complaint" | Reference `EMF-SUP-`. The complaints inbox (or **info@**) gets it; you get a confirmation. |
+| 5 | Contact > request type "Financing enquiry" | **finance@** gets it. |
+| 6 | Reply to one staff email | The reply goes to the customer's address. |
+| 7 | Attach a 3–5 MB file to any form | Sent successfully (if not, fix the upload limits in step 4). |
+| 8 | Rename a .txt file to .pdf and attach it | The form shows "please upload a PDF, JPG or PNG file" and nothing is sent. |
+| 9 | Open `https://<your-domain>/api/config.sample.php` and `/api/lib/PHPMailer/PHPMailer.php` in a browser | Both show **403 Forbidden**. |
+| 10 | Check each inbox's spam folder | The emails arrive in the inbox, not spam. If they land in spam, turn on SPF/DKIM in cPanel > Email Deliverability. |
+
+If a form says "We couldn't send this right now", check the mail server details in the settings file and the PHP error log (cPanel > Errors, or `error_log` in `public_html/api`), which shows the reason after `[eminence-forms]`.
 
 ## December 2026 update
 
-See `../eminence-docs/implementation-report.md` for what changed, how it was tested, and what still needs the Bank's information or approval. The working-capital review for the Shariah committee is in `../eminence-docs/working-capital-shariah-review.md`.
+See `../docs/implementation-report.md` for what changed, how it was tested, and what still needs the Bank's information or approval. The working-capital review for the Shariah committee is in `../docs/working-capital-shariah-review.md`.

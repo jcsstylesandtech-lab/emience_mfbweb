@@ -1,6 +1,6 @@
 # Website Update: Implementation Report
 
-**Eminence Microfinance Bank: digital Islamic microfinance update** · 1 December 2026
+**Eminence Microfinance Bank: digital Islamic microfinance update** · 1 December 2026 (updated: forms now delivered by email)
 
 ## 1. What existed before
 
@@ -36,12 +36,12 @@
 - **Working Capital** is shown as *under Shariah & regulatory review, not yet offered*, with "Register your interest" only. See `working-capital-shariah-review.md`.
 - **Other products** (Musharakah, Diminishing Musharakah, Istisna'a) are labelled *Planned, not yet offered*.
 - Each product's status comes from one setting (`financingStatus` in `main.js`), so the Bank can switch a product on or off without editing pages.
-- An online financing application records the chosen product and lets the customer upload up to 5 documents.
+- An online financing application records the chosen product and lets the customer upload up to 5 documents. It is emailed to finance@eminencemfb.com.
 
 ### Digital-first support
-- The Contact page now leads with the **online request** (routed by category), **request tracking**, and the 6-step service journey from the brief.
+- The Contact page now leads with the **online request** (routed by category) and the 6-step service journey from the brief. A "What happens next" box explains that the customer gets a confirmation email with a reference number and a reply by email or phone.
 - **Branch visits moved to the end**, with the exact conditions for when a visit is needed. The address, phone, hours and map are kept.
-- Navigation and footer gained *Online Support Request* and *Track a Request*. The Home quick links now show "Track a Request" instead of "Find a Branch".
+- Navigation and footer gained *Online Support Request*. **Track a Request was removed** when the forms moved to email delivery (there is no database to look statuses up in). The Home quick link is "Find a Branch" again.
 - All old `?subject=` links still work and pre-select the right team.
 
 ### Fees (Islamic banking requirement)
@@ -55,38 +55,48 @@
 ### Legal pages (Terms, Privacy, Cookies)
 - **Terms and Conditions:**
   - New **§11 Financing Products**: how Murabaha, Ijarah, Mudarabah and trade financing work (matching the Financing page); only products shown as available are offered, and registering interest is not an application; an application is not an offer, and financing starts only when the contract is signed, after the key terms are given in writing; security for Mudarabah can be used only for negligence, misconduct or breach; the amount owed never increases for late payment, and any late-payment undertaking needs Shariah committee approval and goes to charity; the Shariah Advisory Committee oversees products, and a signed contract overrides the Terms.
-  - New **§12 Online Applications and Requests**: reference numbers and tracking; nothing is activated or approved automatically; the Bank may ask for more documents or a branch visit; false information has consequences.
+  - New **§12 Online Applications and Requests**: a reference number by email, and the confirmation email is not an approval; nothing is activated or approved automatically; the Bank may ask for more documents or a branch visit; false information has consequences.
   - Old §11–26 are now §13–28. §3 says "Shariah-compliant financing" instead of "credit services". §14 Fees explains how the Bank earns from financing, and that any other financing charge must reflect actual cost.
 - **Privacy Policy:**
   - New **§2.3 Financing Application Information** (income, statements, quotations, CAC/TIN, guarantors, credit bureau reports) and **§2.7 Online Applications and Uploaded Documents** (IP address used only against form abuse, not stored with the application).
-  - Additions on use (assessment and routing; decisions made by staff, not solely by automated means), sharing (credit bureaus, suppliers and takaful operators, the Shariah committee), security (encrypted transfer and storage, department-only access, logged document access) and retention (approved vs declined applications).
-- **Cookies Policy:** states that the online forms set no cookies.
+  - Additions on use (assessment and routing; decisions made by staff, not solely by automated means), sharing (credit bureaus, suppliers and takaful operators, the Shariah committee), security and retention. Following the move to email delivery, it now says submissions are emailed to the relevant team over encrypted connections, are not stored on the website, and are not connected directly to core banking; staff enter verified details themselves.
+- **Cookies Policy:** states that the online forms set no cookies and that details are emailed securely to the Bank.
 - The financing form's consent checkbox now links to the financing terms.
 
-### Backend and admin dashboard (new: `eminence-backend/`)
-- FastAPI app on the same cPanel/Passenger setup as the chatbot. Deployment steps are in its README.
-- **Submissions** are typed and routed:
-  - `account_application` (individual / business) → Account Opening
-  - `financing_application` (per product) → Financing
-  - `support_request` (per category) → Account Opening, Financing, Digital Banking, Cards, Complaints or Customer Support
-- **Security:**
-  - BVN, NIN and documents are encrypted at rest; documents are stored outside the web root.
-  - Department-scoped staff logins; CSRF protection; secure cookies; rate limiting; file-content checks; CORS limited to the website.
-- **Approval control:** only `approver` staff can approve or decline. Approval records the decision and never activates an account.
-- **Statuses:** customer-visible messages, a full history (including document downloads), and optional email alerts to department inboxes and customers.
+### Form delivery by email (`api/submit.php`)
+The Bank decided the website should only send forms to company email, with **no database, no staff dashboard and no direct connection to the core banking application**. The FastAPI backend built earlier (`eminence-backend/`, with its database, dashboard and request tracking) was therefore replaced by a small PHP script that runs on the same cPanel hosting as the website. The backend code is still in the repository but is **not used or deployed**.
+
+- **What it does:** checks each form (required fields, BVN/NIN format, CAC and TIN format, file type by content, 5 MB per file, 20 MB per submission), then emails it with the uploaded documents attached. The customer receives a confirmation email with a reference number (for example `EMF-FIN-26ABCD2345`), without their BVN, NIN or documents.
+- **Where forms go:**
+
+  | Form | Inbox |
+  |---|---|
+  | Individual (personal) account application | personal-account@eminencemfb.com |
+  | Business account application | business-account@eminencemfb.com |
+  | Financing application, and financing enquiries from the Contact page | finance@eminencemfb.com |
+  | All other support requests (complaints, cards, digital banking, general) | info@eminencemfb.com, until other addresses are given |
+
+  Each inbox is one line in the settings file and can hold several addresses.
+- **Staff email:** the subject shows the reference, form type, product and name. Replying goes straight to the customer. A notice reminds staff that nothing has been approved and that the email should be handled under the Bank's data protection policy once the details are in core banking.
+- **Safeguards:** nothing is stored on the web server; mail is sent through the Bank's own mail server over an encrypted connection; only `submit.php` can be reached from the web (`api/.htaccess`); the settings file, which holds the mailbox password, sits outside `public_html` and is excluded from Git; spam trap, same-site check and a limit of 5 submissions per connection every 10 minutes.
+- **Where PHP isn't available** (for example the Vercel preview), forms show an "email us" notice instead of failing.
+- Uses PHPMailer 6.9.3, a widely used open-source email library, included in `api/lib/`.
 
 ## 3. Testing
 
 | Test | Result |
 |---|---|
-| Backend automated tests (`pytest`, 9 tests) | Covered: encryption at rest, the individual and business paths, CAC documents required, product recorded, department routing, honeypot, department scoping, approver-only approval, CSRF, logged downloads, CORS. **All 9 pass.** |
-| End-to-end in Chrome against the running backend (18 checks) | **All 18 pass.** |
-| — Account applications | Individual and business web applications reach the backend with separate references; the empty business form is blocked (19 fields flagged). |
-| — Financing | The Apply button pre-selects the product; business fields appear for businesses; the application reaches the backend. |
-| — Support | A complaint reaches the backend; old links still pre-select the right team. |
-| — Staff dashboard | The Account Opening reviewer sees only account applications and cannot approve; the approver approves; decrypted document download works. |
-| — Tracking and fallback | The customer sees the status and staff message; with no backend configured, forms show a safe email fallback. |
-| — App buttons | iPhone: Individual → App Store (Eminence Mobile Banking). Android: Business → Google Play (Eminence Business). All account buttons on Personal and Business go to the right path. |
+| Form email script (`api/submit.php`), run with PHP 8.3 and every email captured instead of sent | **All 29 checks pass.** |
+| — Delivery and routing | Individual → personal-account@ only, business → business-account@ only, financing → finance@ only, complaint → the complaints inbox; 4 staff emails and 4 customer confirmations, nothing else. |
+| — Content | Subjects show reference, form type, product and name; staff emails include all fields (including BVN/NIN) and the right attachments (2, 5 and 2 files); replies go to the customer; confirmations contain no BVN, NIN or attachments. |
+| — Protection | A fake PDF is rejected by the server and shown on the upload field; server-side field errors map back to the form; spam-trap submissions send nothing; a submission from another website is refused (403); the rate limit works (429); a settings file still containing `CHANGE-ME` is treated as not set up; GET requests are refused. |
+| — Fallback | On a host without PHP (locally and on the live Vercel site), forms show the "email us" notice. |
+| — Bug found and fixed | The phone-number rule on the forms was written in a way current Chrome rejects, so Chrome skipped that check and logged an error. Fixed on all forms; the server always checked phone numbers. |
+| Go-live test on cPanel | **To do after setup:** a 10-step checklist (one of each form, inbox routing, replies, a large file, a fake file, blocked settings files, spam folders) is in the website README under *Form email (cPanel)*. |
+| Forms on a host without PHP (locally and on the live Vercel site) | The "email us" notice appears; no errors. |
+| All 12 pages after the email change (360 and 1280 px) | No console errors, no overflow, no broken anchors; no "Track a Request" links remain. |
+| *Earlier database backend (superseded)* | *9 automated and 18 end-to-end checks passed before it was replaced; no longer relevant to the live site.* |
+| App buttons | iPhone: Individual → App Store (Eminence Mobile Banking). Android: Business → Google Play (Eminence Business). All account buttons on Personal and Business go to the right path. |
 | Site-wide sweep (13 pages × 5 widths, 360–1920 px) | No console errors, no 404s; 575 internal links and anchors checked, none broken. Two small mobile overflows were found and fixed. |
 | Legal pages (Terms, Privacy, Cookies, Financing at 360 and 1280 px) | No console errors, no overflow, no broken in-page or cross-page anchors. Verified live after deployment. |
 | Wording scan | No maintenance-fee charge remains anywhere. Branch-visit wording only appears in the conditional "when needed" sections. |
@@ -94,7 +104,11 @@
 ## 4. Still needed from the Bank
 
 **Before go-live (blocking)**
-1. **Deploy the backend** and set `apiBase` in `main.js`. Until then, forms show an email fallback (safe, but not connected). Create staff logins and decide who holds the **approver** role.
+1. **Set up form email on cPanel:**
+   - Create the inboxes personal-account@, business-account@ and finance@eminencemfb.com, and a mailbox for the website to send from (for example website@eminencemfb.com).
+   - Copy `api/config.sample.php` to `/home/<cpanel-user>/eminence-mail-config.php` (one level above `public_html`) and fill in the sending mailbox, its password and the mail server.
+   - Run the go-live test in the website README (*Form email (cPanel)*). Until setup is done, forms show the "email us" notice.
+   - Decide the inboxes for complaints, cards, digital banking and general support, if they should not go to info@.
 2. **App onboarding confirmation:** confirm that both apps let customers register themselves, collect KYC, and send applications to the Bank for approval (not automatic activation). If the Eminence Business app only works *after* an account is opened, the website business application is the digital path; the page wording should then be adjusted. These apps are run by the app provider, so this website cannot change how they onboard.
 3. **Web registration URLs** for the two apps, if the provider has them (`individualRegistrationUrl`, `businessRegistrationUrl`).
 4. **Product approval:** Murabaha, Ijarah, Mudarabah and Trade are set to *Available* because the brief describes them as offered. **Confirm each is approved by the Shariah committee and the Bank**, or set it to `review` in `financingStatus`. Confirm eligibility criteria, documents, and any minimum or maximum amounts and terms.
@@ -110,7 +124,7 @@
 **Other**
 - Youth and Women's accounts: their structures (Qard or Mudarabah) are not specified. Their buttons go to the online account-opening help.
 - Live chat channel, support email and service response times, once available.
-- Data protection: the Privacy Policy now describes the backend's processing. Still needed: the retention period for declined, withdrawn or unfinished applications (a placeholder is on the page), a matching deletion schedule for `DATA_DIR`, and the Data Protection Officer's contact details.
+- Data protection: application emails contain BVN, NIN and ID documents. Agree who can access each inbox, keep the mailboxes protected (strong passwords, two-step login where available), and set how long these emails are kept before deletion. The Privacy Policy still has a placeholder for the retention period of declined, withdrawn or unfinished applications, and needs the Data Protection Officer's contact details.
 - Legal review: the new Terms §11–12 and Privacy additions are drafts for the Bank's legal and compliance team. Fill in the effective and last-updated dates on the Privacy and Cookies pages.
 - Approved financing charges (Terms §14 has a placeholder) and the late-payment charity undertaking wording, once the Shariah committee decides.
 - New photography for the Open Account and Financing heroes. They currently reuse the Home and Business hero images.
