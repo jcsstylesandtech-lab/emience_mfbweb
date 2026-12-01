@@ -1,6 +1,6 @@
 /* Eminence Microfinance Bank: service worker for faster repeat visits and offline support.
    Bump VERSION whenever the site's files change (keep it equal to the ?v= tag in the pages). */
-const VERSION = "20261201b";
+const VERSION = "20261201c";
 const PREFIX = "eminence-";
 const CORE = `${PREFIX}core-${VERSION}`;
 const PAGES = `${PREFIX}pages-${VERSION}`;
