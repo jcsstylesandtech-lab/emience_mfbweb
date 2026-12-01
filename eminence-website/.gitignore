@@ -1,0 +1,3 @@
+# Real mailer settings contain the email password
+api/config.php
+eminence-mail-config.php

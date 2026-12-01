@@ -20,9 +20,9 @@ window.EMINENCE_CONFIG = Object.assign({
   location: "Abuja, Nigeria",
   hours: "Mon – Fri: 9:00 AM – 5:00 PM",
   internetBankingUrl: "",            // verified secure Internet Banking platform
-  // Backend that receives applications and support requests (the eminence-backend app), e.g.
-  // "https://api.eminencemfb.com". While empty, forms show the email fallback instead of submitting.
-  apiBase: "",
+  // Script that emails applications and support requests to the Bank's inboxes (api/submit.php,
+  // PHP on the cPanel hosting). If it is not reachable or not set up, forms show an email fallback.
+  formEndpoint: "api/submit.php",
   // Web registration pages of the two official apps, if the app provider supplies them.
   // While empty, "Open Individual/Business Account" sends phones to the right app store.
   individualRegistrationUrl: "",
@@ -118,7 +118,6 @@ window.EMINENCE_CONFIG = Object.assign({
     { id: "services", label: "Our Services", href: "services.html" },
     { id: "contact", label: "Contact Us", href: "contact.html", children: [
       ["message-circle", "Online Support Request", "contact.html#message"],
-      ["search-check", "Track a Request", "contact.html#track"],
       ["circle-help", "FAQs", "contact.html#faqs"],
       ["map-pin", "Branch Visits", "contact.html#branches"],
     ]},
@@ -195,7 +194,7 @@ window.EMINENCE_CONFIG = Object.assign({
         <li><a href="services.html#ethical">Ethical Banking</a></li>
         <li><a href="services.html#business">Business Banking</a></li><li><a href="services.html#cards">Debit &amp; Virtual Card Services</a></li></ul></div>
       <div class="footer-col"><h3>Support</h3><ul>
-        <li><a href="contact.html#message">Online Support Request</a></li><li><a href="contact.html#track">Track a Request</a></li>
+        <li><a href="contact.html#message">Online Support Request</a></li>
         <li><a href="contact.html#faqs">FAQs</a></li><li><a href="contact.html?category=complaint#message">Complaints</a></li>
         <li><a href="contact.html?category=cards#message">Report a Lost or Stolen Card</a></li>
         <li><a href="contact.html#branches">Branch Visits</a></li></ul></div>
@@ -475,7 +474,6 @@ window.EMINENCE_CONFIG = Object.assign({
     ["Working Capital", "Under Shariah review: register interest", "financing.html#working-capital"],
     ["Apply for Financing", "Online financing application", "financing.html#apply"],
     ["Online Support Request", "Send a request to the right team", "contact.html#message"],
-    ["Track a Request", "Check an application or request with your reference", "contact.html#track"],
     ["Business Banking", "Your business is our business", "business.html"],
     ["Business Current Account", "Everyday business transactions", "business.html#solutions"],
     ["Business Savings Account", "Organise funds and plan ahead", "business.html#solutions"],
@@ -517,14 +515,13 @@ window.EMINENCE_CONFIG = Object.assign({
   });
 
   /* ------------------------------------------------------------------------
-     DIGITAL APPLICATIONS + SUPPORT: forms that submit to the Eminence backend
+     DIGITAL APPLICATIONS + SUPPORT
      <form class="api-form" data-api="account|financing|support"> posts multipart data to
-     C.apiBase. Each submission is stored and routed to the right team, and the customer
-     gets a reference number they can track with <form data-api="track">.
+     C.formEndpoint (api/submit.php), which emails it with its documents to the right team's
+     inbox and emails the customer a reference number. Nothing is stored on the website.
      ------------------------------------------------------------------------ */
-  const API_PATHS = { account: "/api/applications/account", financing: "/api/applications/financing", support: "/api/support" };
   const MAX_FILE_BYTES = 5 * 1024 * 1024;
-  const apiBase = (C.apiBase || "").replace(/\/+$/, "");
+  const formEndpoint = C.formEndpoint || "";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function fieldError(el, msg) {
@@ -558,9 +555,6 @@ window.EMINENCE_CONFIG = Object.assign({
     fieldError(el, msg);
     return !msg;
   }
-  function trackLink(ref, email) {
-    return `contact.html?ref=${encodeURIComponent(ref)}${email ? "&email=" + encodeURIComponent(email) : ""}#track`;
-  }
 
   $$("form.api-form").forEach((form) => {
     const kind = form.dataset.api;
@@ -577,16 +571,20 @@ window.EMINENCE_CONFIG = Object.assign({
       if (bad.length) { bad[0].focus(); status.innerHTML = `<div class="notice"><i data-lucide="triangle-alert"></i><span>Please correct the highlighted fields.</span></div>`; icons(); return; }
       const data = new FormData(form);
       $$("[data-show-if]", form).forEach((wrap) => { if (wrap.hidden) $$("[name]", wrap).forEach((el) => data.delete(el.name)); });
-      if (!apiBase) {
+      const fallback = () => {
         const subject = kind === "account" ? "Account application" : kind === "financing" ? "Financing application" : (data.get("subject") || "Support request");
         status.innerHTML = `<div class="notice notice--info"><i data-lucide="info"></i><span>Online submission is being connected. In the meantime, email <a href="mailto:${esc(C.email)}?subject=${encodeURIComponent(subject)}">${esc(C.email)}</a>${kind === "account" ? ", or register on the official app above" : ""}. Never send your PIN, password or OTP.</span></div>`;
-        icons(); return;
-      }
+        icons();
+      };
+      if (!formEndpoint) { fallback(); return; }
       const btn = form.querySelector('button[type="submit"]');
       const btnHTML = btn.innerHTML;
       btn.disabled = true; btn.textContent = "Sending securely…";
       try {
-        const r = await fetch(apiBase + API_PATHS[kind], { method: "POST", body: data });
+        const r = await fetch(`${formEndpoint}?form=${encodeURIComponent(kind)}`, { method: "POST", body: data });
+        const isJSON = (r.headers.get("content-type") || "").includes("application/json");
+        // Not deployed on this host (e.g. a static preview) or not configured yet: offer email instead
+        if (!isJSON || r.status === 503 || r.status === 404 || r.status === 405) { fallback(); return; }
         const j = await r.json().catch(() => ({}));
         if (r.status === 422 && j.fields) {
           let first = null;
@@ -594,6 +592,7 @@ window.EMINENCE_CONFIG = Object.assign({
             const el = form.elements[name] instanceof RadioNodeList ? form.elements[name][0] : form.elements[name];
             if (el) { fieldError(el, msg); first = first || el; }
           });
+          if (j.fields.files && !first) { const f = form.querySelector('input[type="file"]'); if (f) { fieldError(f, j.fields.files); first = f; } }
           if (first) first.focus();
           status.innerHTML = `<div class="notice"><i data-lucide="triangle-alert"></i><span>${esc(j.error || "Please correct the highlighted fields.")}</span></div>`;
           return;
@@ -605,41 +604,12 @@ window.EMINENCE_CONFIG = Object.assign({
         status.innerHTML = `<div class="submit-ok" tabindex="-1"><i data-lucide="circle-check"></i><div>
           <h3>Received. Your reference is <span class="ref">${esc(j.reference)}</span></h3>
           <p>${esc(j.message)}</p>
-          <p>Keep this reference. You can <a href="${trackLink(j.reference, email)}">track progress online</a> with it and your email address.</p></div></div>`;
+          <p>${email ? `We've emailed a confirmation to <strong>${esc(email)}</strong>. ` : ""}Please quote this reference if you contact us about it.</p></div></div>`;
         icons(); $(".submit-ok", status).focus();
       } catch (err) {
         status.innerHTML = `<div class="notice"><i data-lucide="triangle-alert"></i><span>${esc(err && err.message && isNaN(err.message) ? err.message : "We couldn't send this right now.")} Please try again, or email <a href="mailto:${esc(C.email)}">${esc(C.email)}</a>.</span></div>`;
       } finally { btn.disabled = false; btn.innerHTML = btnHTML; icons(); }
     });
-  });
-
-  // Track a request
-  $$("form[data-api=track]").forEach((form) => {
-    const out = $(".track-result", form.parentElement) || $(".form-status", form);
-    const q = new URLSearchParams(location.search);
-    if (q.get("ref")) form.elements.ref.value = q.get("ref");
-    if (q.get("email")) form.elements.email.value = q.get("email");
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const ok = ["ref", "email"].map((n) => checkField(form.elements[n])).every(Boolean);
-      if (!ok) return;
-      if (!apiBase) { out.innerHTML = `<div class="notice notice--info"><i data-lucide="info"></i><span>Online tracking is being connected. Email <a href="mailto:${esc(C.email)}">${esc(C.email)}</a> with your reference for an update.</span></div>`; icons(); return; }
-      out.innerHTML = `<p class="track-loading">Checking…</p>`;
-      try {
-        const r = await fetch(`${apiBase}/api/track?${new URLSearchParams({ ref: form.elements.ref.value.trim(), email: form.elements.email.value.trim() })}`);
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || !j.ok) throw new Error(j.error || "We couldn't find that reference.");
-        const when = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-        out.innerHTML = `<div class="track-card"><div class="track-card__head"><div><small>${esc(j.type)}</small><strong>${esc(j.reference)}</strong></div>
-          <span class="track-pill track-pill--${esc(j.status)}">${esc(j.status_label)}</span></div>
-          <p class="track-card__meta">Submitted ${esc(when(j.submitted_at))} · Last updated ${esc(when(j.updated_at))}</p>
-          <ol class="track-timeline">${j.messages.map((m) => `<li><time>${esc(when(m.at))}</time><p>${esc(m.message)}</p></li>`).join("")}</ol></div>`;
-      } catch (err) {
-        out.innerHTML = `<div class="notice"><i data-lucide="triangle-alert"></i><span>${esc(err.message)}</span></div>`;
-      }
-      icons();
-    });
-    if (q.get("ref") && q.get("email") && apiBase) form.requestSubmit();
   });
 
   // Show/hide fields that only apply to some answers: data-show-if="name=value"

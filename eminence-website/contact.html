@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Us &amp; Support | Eminence Microfinance Bank</title>
-  <meta name="description" content="Get help online from Eminence Microfinance Bank: send a support request, track an application, email or call us.">
+  <meta name="description" content="Get help online from Eminence Microfinance Bank: send a support request or application, email or call us.">
   <meta name="theme-color" content="#022244">
   <link rel="icon" type="image/webp" href="assets/img/eminence-icon.webp">
   <link rel="apple-touch-icon" href="assets/img/eminence-icon.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261201">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261201b">
   <noscript><style>.preloader { display: none; }</style></noscript>
 </head>
 <body data-page="contact">
@@ -37,10 +37,10 @@
           <ol class="breadcrumb reveal"><li><a href="index.html">Home</a></li><li><i data-lucide="chevron-right"></i></li><li aria-current="page">Contact Us</li></ol>
           <span class="eyebrow eyebrow--gold reveal">Customer Support</span>
           <h1 id="hero-title" class="reveal" style="--d:.08s">Get Help <span class="accent">Online, Anytime</span></h1>
-          <p class="reveal" style="--d:.16s">Send a request in a few minutes and it goes straight to the right team. Track it with your reference number. No queue and no branch visit needed.</p>
+          <p class="reveal" style="--d:.16s">Send a request in a few minutes and it goes straight to the right team. You get a reference number by email. No queue and no branch visit needed.</p>
           <div class="btn-row reveal" style="--d:.24s">
             <a class="btn btn--primary" href="#message">Start an Online Request <i data-lucide="send"></i></a>
-            <a class="btn btn--ghost-light" href="#track">Track a Request</a>
+            <a class="btn btn--ghost-light" href="#faqs">Read the FAQs</a>
           </div>
         </div>
       </div>
@@ -52,7 +52,7 @@
         <h2 id="info-title" class="sr-only">Ways to reach us</h2>
         <div class="grid grid-4" data-stagger>
           <a class="contact-card contact-card--primary reveal" href="#message"><span class="ic-circle ic-circle--teal"><i data-lucide="message-circle"></i></span><div><h3>Online Request</h3>
-            <p>The fastest way. Routed to the right team, with a reference to track it.</p></div></a>
+            <p>The fastest way. Routed to the right team, with a reference number by email.</p></div></a>
           <article class="contact-card reveal"><span class="ic-circle"><i data-lucide="mail"></i></span><div><h3>Email Us</h3>
             <p><a href="mailto:info@eminencemfb.com">info@eminencemfb.com</a></p><p class="placeholder-text" data-config="supportEmail" style="font-size:13px"></p></div></article>
           <article class="contact-card reveal"><span class="ic-circle ic-circle--teal"><i data-lucide="phone-call"></i></span><div><h3>Call Us</h3>
@@ -73,15 +73,15 @@
         <ol class="journey" data-stagger>
           <li class="reveal"><h3>Choose a service</h3><p>Pick what you need help with.</p></li>
           <li class="reveal"><h3>Submit online</h3><p>Fill in the short form and attach documents if needed.</p></li>
-          <li class="reveal"><h3>We receive it</h3><p>It's logged in our system with a reference number.</p></li>
+          <li class="reveal"><h3>We receive it</h3><p>You get a confirmation email with a reference number.</p></li>
           <li class="reveal"><h3>The right team reviews it</h3><p>Account opening, financing, cards, digital banking, complaints or support.</p></li>
           <li class="reveal"><h3>We respond</h3><p>By email or phone, as you prefer.</p></li>
-          <li class="reveal"><h3>Track updates</h3><p>Check progress anytime with your reference.</p></li>
+          <li class="reveal"><h3>Follow up</h3><p>Reply to our email or quote your reference when you contact us.</p></li>
         </ol>
       </div>
     </section>
 
-    <!-- FORM + TRACK -->
+    <!-- FORM -->
     <section class="section section--soft" id="message" aria-labelledby="form-title">
       <div class="container contact-layout">
         <div class="panel reveal reveal--left">
@@ -110,27 +110,26 @@
               <div class="field"><label for="f-ref">Existing reference</label><input id="f-ref" name="reference" maxlength="30" placeholder="e.g. EMF-SUP-26…"><p class="err" role="alert"></p></div>
               <div class="field full"><label for="f-subject">Subject</label><input id="f-subject" name="subject" maxlength="160"><p class="err" role="alert"></p></div>
               <div class="field full"><label for="f-message">Message <span class="req">*</span></label><textarea id="f-message" name="message" required minlength="10" maxlength="4000" data-msg="Please enter a message of at least 10 characters."></textarea><p class="err" role="alert"></p></div>
-              <div class="field field--file full"><label for="f-docs">Attach documents</label><input id="f-docs" name="documents" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple data-max-files="3"><small>Optional. Up to 3 files (PDF, JPG or PNG, max 5 MB each), e.g. a receipt or screenshot.</small><p class="err" role="alert"></p></div>
+              <div class="field field--file full"><label for="f-docs">Attach documents</label><input id="f-docs" name="documents[]" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple data-max-files="3"><small>Optional. Up to 3 files (PDF, JPG or PNG, max 5 MB each), e.g. a receipt or screenshot.</small><p class="err" role="alert"></p></div>
             </div>
             <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="field" style="margin-top:16px"><label class="consent"><input type="checkbox" name="consent" required data-msg="Please confirm you have read the privacy notice."><span>I have read the <a href="privacy.html">Privacy Policy</a> and understand that the information I submit will be used only to respond to my request and kept in line with applicable Nigerian data protection law.</span></label><p class="err" role="alert"></p></div>
             <button type="submit" class="btn btn--primary" style="margin-top:12px">Send Request <i data-lucide="send"></i></button>
-            <p class="form-secure"><i data-lucide="lock"></i>Sent securely to our support system.</p>
+            <p class="form-secure"><i data-lucide="lock"></i>Sent securely to the right team at the Bank.</p>
             <div class="form-status" aria-live="polite"></div>
           </form>
         </div>
 
-        <aside class="reveal reveal--right" id="track" aria-labelledby="track-title">
+        <aside class="reveal reveal--right" aria-labelledby="next-title">
           <div class="panel">
-            <span class="eyebrow">Track a Request</span>
-            <h2 id="track-title" class="panel-title">Check Your Progress</h2>
-            <p style="font-size:14px">Use the reference we gave you and the email address you used. This works for account applications, financing applications and support requests.</p>
-            <form data-api="track" novalidate>
-              <div class="field"><label for="t-ref">Reference number <span class="req">*</span></label><input id="t-ref" name="ref" required maxlength="30" placeholder="EMF-…" autocapitalize="characters"><p class="err" role="alert"></p></div>
-              <div class="field" style="margin-top:12px"><label for="t-email">Email address <span class="req">*</span></label><input id="t-email" name="email" type="email" required autocomplete="email"><p class="err" role="alert"></p></div>
-              <button type="submit" class="btn btn--navy btn--block" style="margin-top:14px">Check Status <i data-lucide="search"></i></button>
-            </form>
-            <div class="track-result" aria-live="polite"></div>
+            <span class="eyebrow">After You Send</span>
+            <h2 id="next-title" class="panel-title">What Happens Next</h2>
+            <ol class="mini-steps">
+              <li>You get a confirmation email with your reference number.</li>
+              <li>Your request goes to the right team at the Bank.</li>
+              <li>They reply by email or phone, as you prefer.</li>
+            </ol>
+            <p style="font-size:14px;margin:12px 0 0">Need to follow up? Reply to our email, or send a new request with your reference in the "Existing reference" box.</p>
           </div>
           <div class="panel" style="margin-top:16px">
             <h3 class="panel-title" style="font-size:1.05rem!important">Lost or stolen card?</h3>
@@ -151,7 +150,7 @@
           <article class="pillar reveal"><span class="ic-circle ic-circle--teal"><i data-lucide="user-plus"></i></span><h3>Opening an Account</h3><p>Help with registration, documents or verification.</p><a class="link-arrow" style="margin-top:14px" href="?category=account_opening#message">Get help <i data-lucide="arrow-right"></i></a></article>
           <article class="pillar reveal"><span class="ic-circle ic-circle--teal"><i data-lucide="smartphone"></i></span><h3>Internet &amp; Mobile Banking</h3><p>Login, PIN reset, transfers and app issues.</p><a class="link-arrow" style="margin-top:14px" href="?category=digital_banking#message">Get help <i data-lucide="arrow-right"></i></a></article>
           <article class="pillar reveal" style="border-color:#f1c7c7"><span class="ic-circle" style="background:var(--danger)"><i data-lucide="credit-card"></i></span><h3>Cards</h3><p>Lost or stolen card: call <strong data-config="phone"></strong> first, then request a replacement online.</p><a class="link-arrow" style="margin-top:14px" href="?category=cards#message">Card request <i data-lucide="arrow-right"></i></a></article>
-          <article class="pillar reveal"><span class="ic-circle ic-circle--teal"><i data-lucide="message-square-warning"></i></span><h3>Complaints</h3><p>Every complaint is logged and tracked until it is resolved.</p><a class="link-arrow" style="margin-top:14px" href="?category=complaint#message">Submit a complaint <i data-lucide="arrow-right"></i></a></article>
+          <article class="pillar reveal"><span class="ic-circle ic-circle--teal"><i data-lucide="message-square-warning"></i></span><h3>Complaints</h3><p>Every complaint gets a reference number and is followed up until it is resolved.</p><a class="link-arrow" style="margin-top:14px" href="?category=complaint#message">Submit a complaint <i data-lucide="arrow-right"></i></a></article>
         </div>
       </div>
     </section>
@@ -167,7 +166,7 @@
         </div>
         <div class="faq reveal reveal--right" data-single>
           <details open><summary>How can I open an account?</summary><div class="faq__a"><p>Online. Individuals register on the Eminence Mobile Banking app and businesses on the Eminence Business app, or either can <a href="open-account.html#apply">apply on our website</a>. The Bank verifies and approves every account before activation.</p></div></details>
-          <details><summary>How long does it take to receive a response?</summary><div class="faq__a"><p>You get a reference number straight away. Response times depend on the request; the Bank's confirmed service timelines will be published here. You can check progress anytime under <a href="#track">Track a Request</a>.</p></div></details>
+          <details><summary>How long does it take to receive a response?</summary><div class="faq__a"><p>You get a reference number by email straight away. Response times depend on the request; the Bank's confirmed service timelines will be published here. To follow up, reply to our email or quote your reference.</p></div></details>
           <details><summary>Can I send documents online?</summary><div class="faq__a"><p>Yes. Attach PDF, JPG or PNG files to your request or application. If we ever need to see an original document, we'll tell you.</p></div></details>
           <details><summary>Can I get help with Internet Banking?</summary><div class="faq__a"><p>Yes. Choose "Internet or mobile banking support" in the request form. Always access Internet Banking through the verified link on this website.</p></div></details>
           <details><summary>How do I report a lost or stolen card?</summary><div class="faq__a"><p>Call <span data-config="phone"></span> immediately so your card can be blocked, then send an online card request. Never share your PIN or OTP with anyone, including bank staff.</p></div></details>
@@ -222,8 +221,8 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="assets/js/vendor/lenis.min.js?v=20261201"></script>
-  <script src="assets/js/vendor/lucide.min.js?v=20261201"></script>
-  <script src="assets/js/main.js?v=20261201"></script>
+  <script src="assets/js/vendor/lenis.min.js?v=20261201b"></script>
+  <script src="assets/js/vendor/lucide.min.js?v=20261201b"></script>
+  <script src="assets/js/main.js?v=20261201b"></script>
 </body>
 </html>

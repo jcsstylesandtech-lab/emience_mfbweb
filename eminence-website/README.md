@@ -17,7 +17,7 @@ cd eminence-website && python3 -m http.server 8080
 | `open-account.html` | Digital account opening: Individual path (Eminence Mobile Banking app) and Business path (Eminence Business app), plus secure web applications |
 | `financing.html` | Non-interest financing: Murabaha, Ijarah, Mudarabah, Trade, Working Capital (under review), future products, and the online application |
 | `services.html` | Our Services: Digital Banking, Buy Now Pay Later, Ethical Banking, Business Banking, Cards |
-| `contact.html` | Contact Us & Support: online support request, request tracking, FAQs, and branch visits (last resort) |
+| `contact.html` | Contact Us & Support: online support request, FAQs, and branch visits (last resort) |
 | `privacy.html` | Privacy Policy |
 | `terms.html` | Terms and Conditions (marked as a draft for review) |
 | `cookies.html` | Cookies Policy |
